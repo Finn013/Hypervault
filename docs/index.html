@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" data-hv="">
+<meta data-hv="" name="viewport" content="width=device-width, initial-scale=1">
+<meta data-hv="" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QQJt9ux04yGJNrUnO0FiNG55yHhwxMmxf4UE6Zbpf5w=' 'unsafe-inline'; style-src 'sha256-hIXxYw93jZ77bhdGqyoQJsJUR8GhpXO0OaR5dqZOEOE=' 'unsafe-inline'; img-src blob: data:; form-action 'none'; base-uri 'none'">
+<meta data-hv="" name="hv-fingerprint" content="4102-6DF6-EC74-E321">
+<meta data-hv="" name="referrer" content="no-referrer">
+<title data-hv="">Hypervault</title>
+<style data-hv="">
+:root{color-scheme:light;--bg:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--line:#e3e3e8;--accent:#e63b2e;--accent-h:#c92f23;--soft:#fdecea;--ok:#1e8e3e;--ok-bg:#e7f6ec;--input:#fff;--radius:14px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121214;--card:#1c1c1f;--text:#f2f2f5;--muted:#9a9aa1;--line:#2e2e33;--accent:#ff5a4e;--accent-h:#ff7468;--soft:#3a1d1b;--ok:#5bd17d;--ok-bg:#16301f;--input:#141416}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121214;--card:#1c1c1f;--text:#f2f2f5;--muted:#9a9aa1;--line:#2e2e33;--accent:#ff5a4e;--accent-h:#ff7468;--soft:#3a1d1b;--ok:#5bd17d;--ok-bg:#16301f;--input:#141416}}
+.tools{display:flex;align-items:center;gap:10px}
+.theme-btn{width:36px;height:34px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.theme-btn:hover{color:var(--accent)}
+.theme-btn svg{display:none}
+.theme-btn[data-mode=auto] .i-auto,.theme-btn[data-mode=light] .i-light,.theme-btn[data-mode=dark] .i-dark{display:block}
+.tabs{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin:0 0 18px}
+.tabs button{border:0;background:none;color:var(--muted);font:600 14px/1 inherit;padding:10px 16px;border-radius:9px;cursor:pointer}
+.tabs button.active{background:var(--accent);color:#fff}
+.tabs button:disabled{cursor:not-allowed}
+.formats{display:grid;gap:8px;margin:2px 0 14px}
+.fmt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.fmt:has(input:checked){border-color:var(--accent);background:var(--soft)}
+.fmt input{accent-color:var(--accent);margin-top:3px}
+.fmt b{display:block;font-size:14px}
+.fmt small{color:var(--muted);font-size:12.5px;line-height:1.4;display:block}
+.hint{font-size:13px;color:#a15c00;background:#fff4e0;border-radius:10px;padding:10px 12px;margin:0 0 14px}
+:root[data-theme=dark] .hint{color:#ffcf7a;background:#3a2c12}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hint{color:#ffcf7a;background:#3a2c12}}
+.hvx-drop{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;margin-bottom:14px;transition:border-color .15s,background .15s}
+.hvx-drop.hover{border-color:var(--accent);background:var(--soft)}
+.hvx-name{font-size:13px;color:var(--muted);margin-top:8px;word-break:break-all}
+.progress.indeterminate .bar span{width:30%!important;animation:ind 1.1s ease-in-out infinite}
+@keyframes ind{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+.progress .label{font-variant-numeric:tabular-nums}
+.check.small{font-size:13px;color:var(--muted);align-items:flex-start}
+.check.small input{margin-top:2px;flex:0 0 auto}
+.help-btn svg{display:block!important}
+.help-box{max-width:820px}
+.help-body{overflow:auto;padding-right:6px;line-height:1.6}
+.help-toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;position:sticky;top:0;background:var(--card);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.help-toc a{font-size:13px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.help-toc a:hover{background:var(--soft)}
+.help section{padding:14px 0 6px;border-bottom:1px solid var(--line)}
+.help section:last-child{border-bottom:0}
+.help h3{font-size:16px;margin:0 0 8px}
+.help p{margin:0 0 10px}
+.help ol,.help ul{margin:0 0 10px;padding-left:22px}
+.help li{margin-bottom:6px}
+.help dt{font-weight:600;margin-top:10px}
+.help dd{margin:2px 0 0;color:var(--muted)}
+.help code,.help kbd{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.help-note{font-size:13px;color:var(--muted);background:var(--bg);border-radius:10px;padding:10px 12px}
+.help-table{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 10px}
+.help-table th,.help-table td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.help-table th{background:var(--bg)}
+.help-table td:first-child{color:var(--muted);white-space:nowrap}
+.vault-mode [data-sec=enc]{display:none!important}
+#boot-fail{max-width:760px;margin:40px auto;padding:16px 20px;border-radius:12px;background:#fdecea;color:#b3261e;font-size:15px;line-height:1.5;opacity:0;animation:hvshow .2s 1.5s forwards}
+@keyframes hvshow{to{opacity:1}}
+.hint.danger{color:#b3261e;background:#fdecea}
+.hint.info{color:var(--muted);background:var(--bg);border:1px solid var(--line)}
+.fp{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.03em}
+.saved-mark{color:var(--ok);font-size:13px;font-weight:600}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+body.busy{cursor:progress}
+.top{display:flex;align-items:center;justify-content:space-between;max-width:1040px;width:100%;margin:0 auto;padding:22px 20px 6px}
+.brand{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.brand svg{color:var(--accent)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);font:600 13px/1 inherit;padding:8px 12px;cursor:pointer}
+.lang button.active{background:var(--accent);color:#fff}
+main{flex:1;max-width:1040px;width:100%;margin:0 auto;padding:6px 20px 30px}
+.lead{color:var(--muted);margin:4px 0 22px;max-width:720px}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card.narrow{max-width:460px;margin:40px auto 0}
+h2{font-size:17px;margin:0 0 14px}
+.dropzone{border:2px dashed var(--line);border-radius:12px;min-height:220px;padding:10px;transition:border-color .15s,background .15s;display:flex;flex-direction:column}
+.dropzone.hover{border-color:var(--accent);background:var(--soft)}
+.drop-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);text-align:center;padding:20px}
+.drop-empty svg{color:var(--accent);opacity:.85}
+.drop-empty .big{font-size:17px;color:var(--text);font-weight:600}
+.file-list{list-style:none;margin:0;padding:0}
+.file{display:flex;align-items:center;gap:12px;padding:10px 6px;border-bottom:1px solid var(--line)}
+.file:last-child{border-bottom:0}
+.thumb{position:relative;flex:0 0 44px;height:44px;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--muted);overflow:hidden}
+.thumb .ext{position:absolute;bottom:3px;font-size:8px;font-weight:700;letter-spacing:.03em}
+.thumb.img img{width:100%;height:100%;object-fit:cover}
+.thumb.clickable{cursor:zoom-in}
+.thumb svg{margin-top:-7px}
+.file-info{flex:1;min-width:0}
+.file-name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-size{color:var(--muted);font-size:13px}
+.file-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.icon-btn{background:none;border:0;color:var(--muted);font-size:22px;line-height:1;width:34px;height:34px;border-radius:8px;cursor:pointer}
+.icon-btn:hover:not(:disabled){background:var(--soft);color:var(--accent)}
+.row-btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{appearance:none;border:1px solid var(--accent);background:var(--accent);color:#fff;font:600 15px/1 inherit;padding:12px 18px;border-radius:10px;cursor:pointer;transition:background .15s,opacity .15s}
+.btn:hover:not(:disabled){background:var(--accent-h);border-color:var(--accent-h)}
+.btn.secondary{background:transparent;color:var(--accent)}
+.btn.secondary:hover:not(:disabled){background:var(--soft)}
+.btn.small{font-size:13px;padding:8px 12px;border-radius:8px}
+.btn.block{width:100%}
+.btn:disabled,.icon-btn:disabled{opacity:.5;cursor:not-allowed}
+.summary{color:var(--muted);font-size:13px;margin-top:10px;min-height:1.5em}
+label.field{display:block;margin-bottom:12px}
+label.field span{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+input[type=password],input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--input);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:0;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;margin:2px 0 14px;cursor:pointer;user-select:none}
+.check input{accent-color:var(--accent);width:16px;height:16px}
+.note{font-size:13px;color:var(--muted);background:var(--bg);border-radius:10px;padding:10px 12px;margin:0 0 14px}
+.error{color:var(--accent);font-size:14px;margin:0 0 12px}
+.status{color:var(--ok);background:var(--ok-bg);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:14px;word-break:break-word}
+.progress{margin-top:14px}
+.progress .bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden}
+.progress .bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}
+.progress .label{font-size:13px;color:var(--muted);margin-top:6px}
+.files-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.files-head h2{margin:0}
+.files-head .summary{margin:2px 0 0}
+.vault-icon{display:flex;justify-content:center;color:var(--accent);margin-bottom:8px}
+.center{text-align:center}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:16px 20px 24px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
+.modal-box{background:var(--card);border-radius:var(--radius);width:100%;max-width:720px;max-height:calc(100vh - 40px);display:flex;flex-direction:column;padding:20px;gap:12px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.modal-head h2{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.modal textarea{min-height:260px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px}
+#view-body{overflow:auto;min-height:80px}
+#view-body img{display:block;max-width:100%;max-height:70vh;margin:0 auto;border-radius:8px}
+#view-body pre{margin:0;white-space:pre-wrap;word-break:break-word;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg);padding:14px;border-radius:10px}
+</style>
+</head>
+<body>
+<div data-hv="" id="boot-fail">⚠ Hypervault не запустился: код файла изменён или заблокирован. Используйте оригинальный Hypervault.html.<br>⚠ Hypervault failed to start: the file was modified or blocked. Use the original Hypervault.html.</div>
+<header class="top" data-hv="">
+  <div class="brand">
+    <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg>
+    Hypervault
+  </div>
+  <div class="tools">
+    <button type="button" id="btn-help" class="theme-btn help-btn" data-i18n-title="helpTitle"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/></svg></button>
+    <button type="button" id="btn-theme" class="theme-btn" data-mode="auto">
+      <svg class="i-auto" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      <svg class="i-light" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="i-dark" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
+  </div>
+</header>
+
+<main data-hv="">
+  <p id="code-warn" class="hint danger" data-i18n="codeWarn" hidden></p>
+  <p id="foreign-warn" class="hint" data-i18n="foreign" hidden></p>
+  <p id="webview-warn" class="hint" data-i18n="webviewWarn" hidden></p>
+  <p id="js-note" class="hint info" data-i18n="jsNote" hidden></p>
+  <p class="lead" id="tagline" data-i18n="tagline"></p>
+  <div id="tabs" class="tabs" hidden><button type="button" class="active" data-tab="enc" data-i18n="tabEnc"></button><button type="button" data-tab="dec" data-i18n="tabDec"></button></div>
+  <!-- Создание хранилища -->
+  <section id="enc" hidden>
+    <div class="grid">
+      <div class="card">
+        <h2 data-i18n="step1"></h2>
+        <div id="dropzone" class="dropzone">
+          <div id="drop-empty" class="drop-empty">
+            <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <div class="big" data-i18n="drop"></div>
+            <div data-i18n="or"></div>
+            <button type="button" id="drop-browse" class="btn secondary small" data-i18n="browse"></button>
+          </div>
+          <ul id="file-list" class="file-list" hidden></ul>
+        </div>
+        <div class="row-btns">
+          <button type="button" id="btn-browse" class="btn secondary" data-i18n="browse"></button>
+          <button type="button" id="btn-text" class="btn secondary" data-i18n="insertText"></button>
+        </div>
+        <div id="summary" class="summary"></div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="step2"></h2>
+        <label class="field"><span data-i18n="password"></span><input type="password" id="pw" autocomplete="new-password" spellcheck="false"></label>
+        <label class="field"><span data-i18n="password2"></span><input type="password" id="pw2" autocomplete="new-password" spellcheck="false"></label>
+        <label class="check"><input type="checkbox" id="showpw"><span data-i18n="showPw"></span></label>
+        <p class="note" data-i18n="pwNote"></p>
+        <div class="formats">
+          <label class="fmt"><input type="radio" name="fmt" id="fmt-html" value="html" checked><span><b data-i18n="fmtHtml"></b><small data-i18n="fmtHtmlDesc"></small></span></label>
+          <label class="fmt"><input type="radio" name="fmt" id="fmt-hvx" value="hvx"><span><b data-i18n="fmtHvx"></b><small data-i18n="fmtHvxDesc"></small></span></label>
+        </div>
+        <p id="big-hint" class="hint" data-i18n="bigHint" hidden></p>
+        <p id="enc-error" class="error" role="alert" hidden></p>
+        <button type="button" id="btn-lock" class="btn block" data-i18n="lock"></button>
+        <div id="enc-progress" class="progress" hidden><div class="bar"><span></span></div><div id="enc-progress-label" class="label"></div></div>
+        <div id="enc-status" class="status" role="status" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Открытие хранилища -->
+  <section id="dec" hidden>
+    <div id="unlock-card" class="card narrow">
+      <div class="vault-icon"><svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="15.5" r="1.5" fill="currentColor"/></svg></div>
+      <h2 class="center" id="dec-head" data-i18n="hvxHead"></h2>
+      <p class="lead center" id="dec-hint" data-i18n="hvxHint"></p>
+      <div id="hvx-pick"><div id="hvx-drop" class="hvx-drop"><button type="button" id="btn-hvx" class="btn secondary small" data-i18n="chooseHvx"></button><div id="hvx-name" class="hvx-name"></div></div></div>
+      <label class="field"><span data-i18n="password"></span><input type="password" id="dpw" autocomplete="current-password" spellcheck="false"></label>
+      <label class="check"><input type="checkbox" id="dshowpw"><span data-i18n="showPw"></span></label>
+      <label class="check small" id="to-folder-row" hidden><input type="checkbox" id="to-folder"><span data-i18n="toFolder"></span></label>
+      <p id="dec-error" class="error" role="alert" hidden></p>
+      <button type="button" id="btn-unlock" class="btn block" data-i18n="unlock"></button>
+      <div id="dec-progress" class="progress" hidden><div class="bar"><span></span></div><div id="dec-progress-label" class="label"></div></div>
+    </div>
+
+    <div id="files-card" class="card" hidden>
+      <div class="files-head">
+        <div><h2 data-i18n="vaultHead"></h2><div id="vault-summary" class="summary"></div></div>
+        <button type="button" id="btn-relock" class="btn secondary small" data-i18n="relock"></button>
+      </div>
+      <ul id="vault-list" class="file-list"></ul>
+      <div id="dec-status" class="status" role="status" hidden></div>
+    </div>
+  </section>
+</main>
+
+<footer data-hv=""><span data-i18n="footer"></span><br><span data-i18n="fpLabel"></span>: <span class="fp">…</span></footer>
+
+<!-- Окно вставки текста -->
+<div data-hv="" id="modal-text" class="modal" hidden role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head"><h2 data-i18n="textModal"></h2><button type="button" class="icon-btn" data-close data-i18n-title="close">&times;</button></div>
+    <input type="text" id="text-name" data-i18n-ph="fileNamePh" spellcheck="false">
+    <textarea id="text-body" data-i18n-ph="textPh" autofocus></textarea>
+    <p id="text-error" class="error" hidden></p>
+    <div class="modal-foot"><button type="button" class="btn secondary" data-close data-i18n="cancel"></button><button type="button" id="text-add" class="btn" data-i18n="add"></button></div>
+  </div>
+</div>
+
+<!-- Окно просмотра -->
+<div data-hv="" id="modal-view" class="modal" hidden role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head"><h2 id="view-title"></h2><button type="button" class="icon-btn" data-close data-i18n-title="close">&times;</button></div>
+    <div id="view-body"></div>
+    <div class="modal-foot"><button type="button" class="btn secondary" data-close data-i18n="close"></button><button type="button" id="view-download" class="btn" data-i18n="download"></button></div>
+  </div>
+</div>
+
+<!-- Окно инструкции -->
+<div data-hv="" id="modal-help" class="modal" hidden role="dialog" aria-modal="true">
+  <div class="modal-box help-box">
+    <div class="modal-head"><h2 data-i18n="helpTitle"></h2><button type="button" class="icon-btn" data-close data-i18n-title="close">&times;</button></div>
+    <div class="help-body">
+
+<!-- ======================= RU ======================= -->
+<div class="help" data-help="ru">
+  <nav class="help-toc">
+    <a href="#ru-what" data-sec="enc">Что это</a>
+    <a href="#ru-enc" data-sec="enc">Как зашифровать</a>
+    <a href="#ru-fmt" data-sec="enc">Какой формат выбрать</a>
+    <a href="#ru-open">Как открыть</a>
+    <a href="#ru-big" data-sec="enc">Большие файлы</a>
+    <a href="#ru-pw">Пароль</a>
+    <a href="#ru-sec">Безопасность</a>
+    <a href="#ru-mob">Телефоны</a>
+    <a href="#ru-faq">Проблемы и решения</a>
+  </nav>
+
+  <section id="ru-what" data-sec="enc">
+    <h3>Что это</h3>
+    <p>Hypervault шифрует любые файлы прямо в браузере и упаковывает их в один защищённый паролем файл. Программа целиком находится в одном файле <b>Hypervault.html</b>: устанавливать ничего не нужно, интернет не нужен, данные никуда не отправляются.</p>
+    <p>Шифрование — AES-256-GCM, ключ получается из пароля через PBKDF2-SHA256 (2 млн итераций). Без пароля содержимое прочитать невозможно.</p>
+  </section>
+
+  <section id="ru-enc" data-sec="enc">
+    <h3>Как зашифровать файлы</h3>
+    <ol>
+      <li>Откройте <b>Hypervault.html</b> двойным щелчком — он откроется в браузере. Вкладка <b>«Зашифровать»</b>.</li>
+      <li><b>Добавьте файлы</b>: перетащите их в рамку или нажмите «Выбрать файлы». Можно добавлять несколько раз — список дополняется. Лишний файл удаляется крестиком ×.</li>
+      <li>Чтобы зашифровать заметку, нажмите <b>«Вставить текст»</b>, введите имя (необязательно) и текст → «Добавить». Текст станет файлом <code>.txt</code>.</li>
+      <li>Введите <b>пароль</b> и повторите его. Галочка «Показать пароль» помогает проверить, что набрано.</li>
+      <li>Выберите <b>формат</b>: HTML-хранилище или файл .hvx (см. ниже).</li>
+      <li>Нажмите <b>«Зашифровать и сохранить»</b> (или Enter в поле пароля). Под кнопкой виден ход работы: этап, процент, прошедшее время, скорость и сколько осталось.</li>
+      <li>Готовый файл скачается (например, <code>hypervault_2026-10-01_12-30.html</code>). Для больших объёмов в Chrome/Edge браузер сначала спросит, куда сохранить.</li>
+    </ol>
+    <p class="help-note">Исходные файлы не изменяются и не удаляются. Если они больше не нужны в открытом виде — удалите их сами.</p>
+  </section>
+
+  <section id="ru-fmt" data-sec="enc">
+    <h3>Какой формат выбрать</h3>
+    <table class="help-table">
+      <tr><th></th><th>HTML-хранилище</th><th>Файл .hvx</th></tr>
+      <tr><td>Как открыть</td><td>Двойной щелчок — откроется в любом браузере</td><td>Через Hypervault.html → вкладка «Открыть файл .hvx»</td></tr>
+      <tr><td>Объём</td><td>До ~500 МБ</td><td>Гигабайты</td></tr>
+      <tr><td>Когда удобно</td><td>Отправить кому-то, у кого нет Hypervault</td><td>Архивы, видео, резервные копии</td></tr>
+    </table>
+    <p>Если общий объём больше 500 МБ, Hypervault сам переключит формат на .hvx. Отправляя файл .hvx, приложите к нему <b>Hypervault.html</b>, чтобы получатель мог его открыть.</p>
+  </section>
+
+  <section id="ru-open">
+    <h3>Как открыть</h3>
+    <p><b>HTML-хранилище:</b></p>
+    <ol>
+      <li>Откройте файл хранилища двойным щелчком.</li>
+      <li>Введите пароль → «Открыть» (или Enter).</li>
+      <li>Появится список файлов. <b>«Скачать»</b> — сохранить файл, <b>«Просмотр»</b> — посмотреть картинку или текст прямо на странице (также можно нажать на миниатюру).</li>
+      <li>Кнопка <b>«Заблокировать»</b> убирает расшифрованные данные со страницы. Надёжнее всего — просто закрыть вкладку.</li>
+    </ol>
+    <p data-sec="enc"><b>Файл .hvx:</b></p>
+    <ol data-sec="enc">
+      <li>Откройте <b>Hypervault.html</b> → вкладка <b>«Открыть файл .hvx»</b>.</li>
+      <li>Нажмите «Выбрать файл .hvx» или перетащите файл в окно.</li>
+      <li>Введите пароль → «Открыть».</li>
+      <li>Для очень больших файлов включите <b>«Сохранять сразу в папку»</b> и выберите папку — файлы запишутся прямо на диск без нагрузки на память (Chrome, Edge, Opera). Для файлов больше 1 ГБ галочка включается сама.</li>
+    </ol>
+  </section>
+
+  <section id="ru-big" data-sec="enc">
+    <h3>Большие файлы</h3>
+    <ul>
+      <li><b>Chrome, Edge, Opera</b> (компьютер): при объёме больше 200 МБ результат пишется прямо на диск. Размер ограничен только свободным местом.</li>
+      <li><b>Firefox, Safari</b>: данные проходят через память браузера. Комфортно — до 1–2 ГБ, дальше зависит от объёма памяти компьютера.</li>
+      <li>Для больших объёмов используйте формат <b>.hvx</b> — HTML-файл на гигабайты браузер может не открыть.</li>
+      <li>Скорость — сотни мегабайт в секунду, обычно быстрее, чем чтение с диска. Не закрывайте вкладку, пока идёт работа: браузер предупредит, если попытаетесь.</li>
+    </ul>
+  </section>
+
+  <section id="ru-pw">
+    <h3>Пароль</h3>
+    <ul>
+      <li>Длина пароля <b>не ограничена</b>: подойдёт любой, от одного символа. Можно использовать русские буквы, пробелы, эмодзи.</li>
+      <li><b>Пароль невозможно восстановить.</b> Ни автор, ни кто-либо другой не сможет открыть хранилище без него. Запишите пароль в надёжное место.</li>
+      <li>Чем длиннее пароль, тем труднее его подобрать. Короткий пароль защищает от случайного взгляда, но не от целенаправленного подбора. Хороший вариант — фраза из 4–5 слов.</li>
+      <li>Пароль чувствителен к регистру и раскладке: «Пароль» и «пароль» — разные пароли.</li>
+      <li>Передавайте пароль <b>отдельно</b> от файла: например, файл — почтой, пароль — по телефону или в другом мессенджере.</li>
+    </ul>
+  </section>
+
+  <section id="ru-sec">
+    <h3>Безопасность</h3>
+    <ul>
+      <li>Всё происходит на вашем устройстве. Страница технически <b>не может</b> обращаться к интернету — это запрещено встроенной политикой безопасности (CSP).</li>
+      <li>Каждый блок данных защищён от подмены: если файл хранилища повреждён или изменён, Hypervault сообщит об этом, а не выдаст испорченные данные.</li>
+      <li>Пользуйтесь оригинальным <b>Hypervault.html</b>. Если вверху появилась жёлтая плашка о постороннем коде — файл был изменён (например, при скачивании через сайт). Возьмите оригинал.</li>
+      <li>Расшифрованные файлы, которые вы скачали, лежат на диске в открытом виде — храните или удаляйте их сами.</li>
+      <li><b>Защита кода.</b> Встроенная политика безопасности разрешает браузеру выполнять только оригинальный код Hypervault (по контрольной сумме SHA-256). Любой внедрённый скрипт блокируется, а изменённую программу браузер просто не запустит — вместо неё появится предупреждение.</li>
+      <li><b>Отпечаток кода</b> этой копии: <span class="fp">…</span> (также внизу страницы). Сравните его с отпечатком оригинала: если отличается — копия изменена, не вводите в неё важные пароли.</li>
+    </ul>
+  </section>
+
+  <section id="ru-mob">
+    <h3>Телефоны и планшеты</h3>
+    <ul>
+      <li>Открывать хранилища можно и на телефоне. Важно, чтобы HTML-файл открылся <b>в браузере</b> (Chrome, Safari, Firefox), а не во встроенном просмотрщике файлов — там кнопки не работают.</li>
+      <li>iPhone/iPad: в приложении «Файлы» нажмите на файл → «Поделиться» → откройте в Safari или Chrome. Android: «Открыть с помощью» → Chrome.</li>
+      <li>На телефонах меньше памяти — очень большие хранилища лучше открывать на компьютере.</li>
+      <li><b>Приложение Hypervault для Android (APK)</b> умеет то, чего не умеют обычные браузеры и оболочки: сохраняет файлы любого размера прямо в выбранное место, не даёт экрану погаснуть во время шифрования и не сбрасывается при повороте экрана.</li>
+      <li>Если вы упаковали Hypervault.html в APK сторонним конструктором (web2app и т. п.), шифрование будет работать, но сохранение файлов зависит от того, поддерживает ли конструктор загрузки. Если файлы не сохраняются — используйте приложение Hypervault или браузер.</li>
+    </ul>
+  </section>
+
+  <section id="ru-faq">
+    <h3>Проблемы и решения</h3>
+    <dl>
+      <dt>«Неверный пароль»</dt>
+      <dd>Проверьте раскладку, Caps Lock и регистр. Включите «Показать пароль», чтобы видеть ввод.</dd>
+      <dt>«Файл повреждён или изменён»</dt>
+      <dd>Файл скачан не полностью или изменён по дороге. Попросите отправить его ещё раз (лучше в архиве или через облако).</dd>
+      <dt>«Это не файл Hypervault»</dt>
+      <dd>Выбран другой файл или хранилище, созданное старой версией. Старые хранилища открываются сами — двойным щелчком.</dd>
+      <dt>«Браузер не даёт доступ к шифрованию»</dt>
+      <dd>Откройте файл напрямую с диска двойным щелчком в современном браузере, а не через предпросмотр почты или мессенджера.</dd>
+      <dt>Ничего не скачивается</dt>
+      <dd>Проверьте, не заблокировал ли браузер загрузку (значок в адресной строке), и есть ли место на диске.</dd>
+      <dt>Страница «сбросилась» во время работы</dt>
+      <dd>Скорее всего, не хватило памяти. Выберите формат .hvx и используйте Chrome или Edge — они пишут большие файлы прямо на диск.</dd>
+    </dl>
+    <p class="help-note">Клавиши: <kbd>Enter</kbd> в поле пароля — запуск, <kbd>Esc</kbd> — закрыть окно.</p>
+  </section>
+</div>
+
+<!-- ======================= EN ======================= -->
+<div class="help" data-help="en">
+  <nav class="help-toc">
+    <a href="#en-what" data-sec="enc">What it is</a>
+    <a href="#en-enc" data-sec="enc">Encrypting</a>
+    <a href="#en-fmt" data-sec="enc">Which format</a>
+    <a href="#en-open">Opening</a>
+    <a href="#en-big" data-sec="enc">Large files</a>
+    <a href="#en-pw">Password</a>
+    <a href="#en-sec">Security</a>
+    <a href="#en-mob">Phones</a>
+    <a href="#en-faq">Troubleshooting</a>
+  </nav>
+
+  <section id="en-what" data-sec="enc">
+    <h3>What it is</h3>
+    <p>Hypervault encrypts any files right in your browser and packs them into a single password-protected file. The whole app is one file, <b>Hypervault.html</b>: nothing to install, no internet required, nothing is sent anywhere.</p>
+    <p>Encryption is AES-256-GCM; the key is derived from the password with PBKDF2-SHA256 (2 million iterations). Without the password the contents cannot be read.</p>
+  </section>
+
+  <section id="en-enc" data-sec="enc">
+    <h3>How to encrypt files</h3>
+    <ol>
+      <li>Double-click <b>Hypervault.html</b> to open it in a browser. Use the <b>“Encrypt”</b> tab.</li>
+      <li><b>Add files</b>: drag them into the box or click “Select files”. You can add more several times. Remove a file with ×.</li>
+      <li>To encrypt a note, click <b>“Insert text”</b>, enter a name (optional) and the text → “Add”. It becomes a <code>.txt</code> file.</li>
+      <li>Enter a <b>password</b> and repeat it. “Show password” helps check what you typed.</li>
+      <li>Choose a <b>format</b>: HTML vault or .hvx file (see below).</li>
+      <li>Click <b>“Encrypt and save”</b> (or press Enter in a password field). Progress shows the stage, percentage, elapsed time, speed and time left.</li>
+      <li>The result is downloaded (e.g. <code>hypervault_2026-10-01_12-30.html</code>). For large data in Chrome/Edge the browser asks where to save first.</li>
+    </ol>
+    <p class="help-note">Your original files are not changed or deleted. Delete them yourself if you no longer need unencrypted copies.</p>
+  </section>
+
+  <section id="en-fmt" data-sec="enc">
+    <h3>Which format to choose</h3>
+    <table class="help-table">
+      <tr><th></th><th>HTML vault</th><th>.hvx file</th></tr>
+      <tr><td>How to open</td><td>Double-click — opens in any browser</td><td>Hypervault.html → “Open .hvx file” tab</td></tr>
+      <tr><td>Size</td><td>Up to ~500 MB</td><td>Gigabytes</td></tr>
+      <tr><td>Best for</td><td>Sending to someone without Hypervault</td><td>Archives, videos, backups</td></tr>
+    </table>
+    <p>If the total is over 500 MB, Hypervault switches to .hvx automatically. When sending a .hvx file, include <b>Hypervault.html</b> so the recipient can open it.</p>
+  </section>
+
+  <section id="en-open">
+    <h3>How to open</h3>
+    <p><b>HTML vault:</b></p>
+    <ol>
+      <li>Double-click the vault file.</li>
+      <li>Enter the password → “Unlock” (or Enter).</li>
+      <li>A file list appears. <b>“Download”</b> saves a file, <b>“View”</b> shows an image or text right on the page (or click the thumbnail).</li>
+      <li><b>“Lock”</b> removes decrypted data from the page. Closing the tab is the most reliable.</li>
+    </ol>
+    <p data-sec="enc"><b>.hvx file:</b></p>
+    <ol data-sec="enc">
+      <li>Open <b>Hypervault.html</b> → <b>“Open .hvx file”</b> tab.</li>
+      <li>Click “Choose .hvx file” or drop the file into the window.</li>
+      <li>Enter the password → “Unlock”.</li>
+      <li>For very large files enable <b>“Save straight to a folder”</b> and pick a folder — files are written directly to disk with no memory load (Chrome, Edge, Opera). It is turned on automatically for files over 1 GB.</li>
+    </ol>
+  </section>
+
+  <section id="en-big" data-sec="enc">
+    <h3>Large files</h3>
+    <ul>
+      <li><b>Chrome, Edge, Opera</b> (desktop): above 200 MB the result is written straight to disk. Size is limited only by free space.</li>
+      <li><b>Firefox, Safari</b>: data goes through browser memory. Comfortable up to 1–2 GB; beyond that it depends on your RAM.</li>
+      <li>Use the <b>.hvx</b> format for large data — a browser may fail to open a multi-gigabyte HTML file.</li>
+      <li>Speed is hundreds of megabytes per second. Don’t close the tab while working — the browser will warn you.</li>
+    </ul>
+  </section>
+
+  <section id="en-pw">
+    <h3>Password</h3>
+    <ul>
+      <li>Password length is <b>not restricted</b>: anything from one character works, including any letters, spaces and emoji.</li>
+      <li><b>The password cannot be recovered.</b> Nobody can open the vault without it. Store it somewhere safe.</li>
+      <li>Longer passwords are harder to guess. A short one protects from a casual glance, not from a determined attack. A phrase of 4–5 words is a good choice.</li>
+      <li>Passwords are case- and layout-sensitive.</li>
+      <li>Send the password <b>separately</b> from the file (e.g. file by email, password by phone).</li>
+    </ul>
+  </section>
+
+  <section id="en-sec">
+    <h3>Security</h3>
+    <ul>
+      <li>Everything happens on your device. The page technically <b>cannot</b> access the internet — it is blocked by the built-in security policy (CSP).</li>
+      <li>Every data block is tamper-protected: if a vault is damaged or modified, Hypervault reports it instead of returning corrupted data.</li>
+      <li>Use the original <b>Hypervault.html</b>. A yellow banner about foreign code means the file was modified (e.g. downloaded through a website). Get the original.</li>
+      <li>Decrypted files you download are stored unencrypted — keep or delete them yourself.</li>
+      <li><b>Code protection.</b> The built-in security policy lets the browser run only the original Hypervault code (by SHA-256 checksum). Any injected script is blocked, and a modified program will not run at all — a warning appears instead.</li>
+      <li>This copy’s <b>code fingerprint</b>: <span class="fp">…</span> (also at the bottom of the page). Compare it with the original’s: if it differs, the copy was modified — don’t enter important passwords.</li>
+    </ul>
+  </section>
+
+  <section id="en-mob">
+    <h3>Phones and tablets</h3>
+    <ul>
+      <li>Vaults can be opened on phones too. Make sure the HTML file opens <b>in a browser</b> (Chrome, Safari, Firefox), not in a built-in file previewer where buttons don’t work.</li>
+      <li>iPhone/iPad: in Files tap the file → Share → open in Safari or Chrome. Android: “Open with” → Chrome.</li>
+      <li>Phones have less memory — open very large vaults on a computer.</li>
+      <li><b>The Hypervault Android app (APK)</b> does what browsers and generic wrappers can’t: saves files of any size directly to a chosen location, keeps the screen on while encrypting and doesn’t reset on screen rotation.</li>
+      <li>If you wrapped Hypervault.html into an APK with a third-party builder (web2app etc.), encryption works, but saving depends on whether the builder supports downloads. If files aren’t saved, use the Hypervault app or a browser.</li>
+    </ul>
+  </section>
+
+  <section id="en-faq">
+    <h3>Troubleshooting</h3>
+    <dl>
+      <dt>“Wrong password”</dt>
+      <dd>Check keyboard layout, Caps Lock and letter case. Enable “Show password”.</dd>
+      <dt>“The file is damaged or was modified”</dt>
+      <dd>The file was downloaded incompletely or altered. Ask for it again (ideally zipped or via cloud storage).</dd>
+      <dt>“Not a Hypervault file”</dt>
+      <dd>A different file or a vault from an older version was chosen. Old vaults open by themselves — just double-click them.</dd>
+      <dt>“The browser does not allow cryptography”</dt>
+      <dd>Open the file directly from disk in a modern browser, not in an email or messenger preview.</dd>
+      <dt>Nothing is downloaded</dt>
+      <dd>Check whether the browser blocked the download (icon in the address bar) and that there is free disk space.</dd>
+      <dt>The page “reset” while working</dt>
+      <dd>Most likely it ran out of memory. Choose .hvx and use Chrome or Edge — they write large files straight to disk.</dd>
+    </dl>
+    <p class="help-note">Keys: <kbd>Enter</kbd> in a password field starts, <kbd>Esc</kbd> closes a dialog.</p>
+  </section>
+</div>
+
+    </div>
+    <div class="modal-foot"><button type="button" class="btn" data-close data-i18n="close"></button></div>
+  </div>
+</div>
+
+<input data-hv="" type="file" id="file-input" multiple hidden>
+<input data-hv="" type="file" id="hvx-input" accept=".hvx" hidden>
+<script id="vault-data" type="text/plain" data-hv=""></script>
+<script data-hv="">(function () {
+  'use strict';
+
+  /* =====================================================================
+     ШАБЛОН ХРАНИЛИЩА
+     Снимается до любых изменений DOM. Всё, что не помечено data-hv
+     (код, внедрённый сайтами, расширениями, Cloudflare и т.п.), вырезается.
+     ===================================================================== */
+  function cleanTemplate() {
+    var root = document.documentElement.cloneNode(true);
+    [root.querySelector('head'), root.querySelector('body')].forEach(function (part) {
+      if (!part) return;
+      Array.prototype.slice.call(part.childNodes).forEach(function (n) {
+        if (n.nodeType === 1 && !n.hasAttribute('data-hv')) part.removeChild(n);
+        else if (n.nodeType === 8) part.removeChild(n);
+      });
+    });
+    Array.prototype.slice.call(root.querySelectorAll('script[type="application/x-hypervault"]')).forEach(function (n) { n.remove(); });
+    return '<!DOCTYPE html>\n' + root.outerHTML;
+  }
+  var SELF_CODE = (document.currentScript && document.currentScript.textContent) || '';
+  var TEMPLATE = cleanTemplate();
+  var MARKER = '<script id="vault-data" type="text/plain" data-hv=""></' + 'script>';
+  var CHUNK_TAG_OPEN = '<script type="application/x-hypervault" data-hv="">';
+  var CHUNK_TAG_CLOSE = '</' + 'script>\n';
+
+  /* =====================================================================
+     КРИПТОГРАФИЯ (WebCrypto: PBKDF2-SHA256 + AES-256-GCM, потоково)
+     Заголовок 36 байт: "HVX3" | версия | итерации u32 | размер блока u32 | соль 16 | префикс IV 7
+     IV блока = префикс(7) | номер блока u32 | флаг «последний»(1). Заголовок — AAD.
+     ===================================================================== */
+    /* =====================================================================
+     РЕЗЕРВНАЯ КРИПТОГРАФИЯ НА ЧИСТОМ JS
+     Используется, только если браузер/оболочка не даёт WebCrypto (crypto.subtle).
+     Полностью совместима по формату: SHA-256, HMAC, PBKDF2, AES-256-GCM.
+     ===================================================================== */
+  var JSCrypto = (function () {
+    /* ---------- SHA-256 ---------- */
+    var K = new Int32Array([
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);
+    var IV0 = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var Wbuf = new Int32Array(64);
+
+    // Сжатие одного блока: state (Int32Array 8), w — первые 16 слов блока
+    function compress(st, w16) {
+      var W = Wbuf, i, a, b, c, d, e, f, g, h, t1, t2, x, y;
+      for (i = 0; i < 16; i++) W[i] = w16[i];
+      for (i = 16; i < 64; i++) {
+        x = W[i - 15]; y = W[i - 2];
+        W[i] = (((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3)) +
+               (((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10)) + W[i - 7] + W[i - 16] | 0;
+      }
+      a = st[0]; b = st[1]; c = st[2]; d = st[3]; e = st[4]; f = st[5]; g = st[6]; h = st[7];
+      for (i = 0; i < 64; i++) {
+        t1 = h + (((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7))) + ((e & f) ^ (~e & g)) + K[i] + W[i] | 0;
+        t2 = (((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10))) + ((a & b) ^ (a & c) ^ (b & c)) | 0;
+        h = g; g = f; f = e; e = d + t1 | 0; d = c; c = b; b = a; a = t1 + t2 | 0;
+      }
+      st[0] = st[0] + a | 0; st[1] = st[1] + b | 0; st[2] = st[2] + c | 0; st[3] = st[3] + d | 0;
+      st[4] = st[4] + e | 0; st[5] = st[5] + f | 0; st[6] = st[6] + g | 0; st[7] = st[7] + h | 0;
+    }
+    function sha256(bytes, prefixState, prefixLen) {
+      var st = new Int32Array(prefixState || IV0), total = (prefixLen || 0) + bytes.length;
+      var padLen = ((bytes.length + 9 + 63) >> 6) << 6, buf = new Uint8Array(padLen);
+      buf.set(bytes); buf[bytes.length] = 0x80;
+      var bits = total * 8, dv = new DataView(buf.buffer);
+      dv.setUint32(padLen - 4, bits >>> 0); dv.setUint32(padLen - 8, Math.floor(bits / 4294967296));
+      var w = new Int32Array(16);
+      for (var off = 0; off < padLen; off += 64) {
+        for (var i = 0; i < 16; i++) w[i] = dv.getInt32(off + i * 4);
+        compress(st, w);
+      }
+      return st;
+    }
+    function stateToBytes(st) {
+      var out = new Uint8Array(32), dv = new DataView(out.buffer);
+      for (var i = 0; i < 8; i++) dv.setInt32(i * 4, st[i]);
+      return out;
+    }
+    function digest(bytes) { return stateToBytes(sha256(bytes)); }
+
+    /* ---------- PBKDF2-HMAC-SHA256 (один блок, 32 байта) ---------- */
+    function pbkdf2(password, salt, iterations, onYield) {
+      var key = password.length > 64 ? digest(password) : password;
+      var k = new Uint8Array(64); k.set(key);
+      var ipad = new Uint8Array(64), opad = new Uint8Array(64);
+      for (var i = 0; i < 64; i++) { ipad[i] = k[i] ^ 0x36; opad[i] = k[i] ^ 0x5c; }
+      var w = new Int32Array(16), dvp;
+      function blockState(pad) { var st = new Int32Array(IV0); dvp = new DataView(pad.buffer); for (var j = 0; j < 16; j++) w[j] = dvp.getInt32(j * 4); compress(st, w); return st; }
+      var inner = blockState(ipad), outer = blockState(opad);
+      // U1 = HMAC(P, salt || INT(1))
+      var s1 = new Uint8Array(salt.length + 4); s1.set(salt); s1[salt.length + 3] = 1;
+      var u = sha256(stateToBytes(sha256(s1, inner, 64)), outer, 64);
+      var acc = new Int32Array(u), msg = new Int32Array(16), st = new Int32Array(8), n;
+      // Блок 32 байта + паддинг для сообщения длиной 64+32 байта = 768 бит
+      return new Promise(function (resolve) {
+        var done = 1;
+        function step() {
+          var end = Math.min(iterations, done + 20000);
+          for (; done < end; done++) {
+            for (n = 0; n < 8; n++) msg[n] = u[n];
+            msg[8] = 0x80000000; for (n = 9; n < 15; n++) msg[n] = 0; msg[15] = 768;
+            for (n = 0; n < 8; n++) st[n] = inner[n];
+            compress(st, msg);
+            for (n = 0; n < 8; n++) msg[n] = st[n];
+            for (n = 0; n < 8; n++) st[n] = outer[n];
+            compress(st, msg);
+            for (n = 0; n < 8; n++) { u[n] = st[n]; acc[n] ^= st[n]; }
+          }
+          if (onYield) onYield(done, iterations);
+          if (done < iterations) setTimeout(step, 0); else resolve(stateToBytes(acc));
+        }
+        step();
+      });
+    }
+
+    /* ---------- AES-256 (только шифрование блока — для CTR/GCM) ---------- */
+    var SBOX = new Uint8Array(256), T0 = new Uint32Array(256), T1 = new Uint32Array(256), T2 = new Uint32Array(256), T3 = new Uint32Array(256);
+    (function () {
+      var p = 1, q = 1, i;
+      do {
+        p = p ^ ((p << 1) & 0xff) ^ (p & 0x80 ? 0x1b : 0);
+        q ^= q << 1; q ^= q << 2; q ^= q << 4; q &= 0xff; if (q & 0x80) q ^= 0x09;
+        var x = q ^ ((q << 1) | (q >> 7)) ^ ((q << 2) | (q >> 6)) ^ ((q << 3) | (q >> 5)) ^ ((q << 4) | (q >> 4));
+        SBOX[p] = (x ^ 0x63) & 0xff;
+      } while (p !== 1);
+      SBOX[0] = 0x63;
+      for (i = 0; i < 256; i++) {
+        var s = SBOX[i], s2 = ((s << 1) ^ (s & 0x80 ? 0x1b : 0)) & 0xff, s3 = s2 ^ s;
+        var t = ((s2 << 24) | (s << 16) | (s << 8) | s3) >>> 0;
+        T0[i] = t; T1[i] = ((t >>> 8) | (t << 24)) >>> 0; T2[i] = ((t >>> 16) | (t << 16)) >>> 0; T3[i] = ((t >>> 24) | (t << 8)) >>> 0;
+      }
+    })();
+    function expandKey(key) {
+      var nk = 8, nr = 14, w = new Uint32Array(4 * (nr + 1)), i, t, rcon = 1, dv = new DataView(key.buffer, key.byteOffset, 32);
+      for (i = 0; i < nk; i++) w[i] = dv.getUint32(i * 4);
+      for (i = nk; i < w.length; i++) {
+        t = w[i - 1];
+        if (i % nk === 0) {
+          t = ((SBOX[(t >>> 16) & 255] << 24) | (SBOX[(t >>> 8) & 255] << 16) | (SBOX[t & 255] << 8) | SBOX[t >>> 24]) ^ (rcon << 24);
+          rcon = ((rcon << 1) ^ (rcon & 0x80 ? 0x1b : 0)) & 0xff;
+        } else if (i % nk === 4) {
+          t = (SBOX[t >>> 24] << 24) | (SBOX[(t >>> 16) & 255] << 16) | (SBOX[(t >>> 8) & 255] << 8) | SBOX[t & 255];
+        }
+        w[i] = (w[i - nk] ^ t) >>> 0;
+      }
+      return w;
+    }
+    // in/out: 4 слова big-endian
+    function encBlock(w, s0, s1, s2, s3, out) {
+      var k = 0, t0, t1, t2, t3, r;
+      s0 ^= w[0]; s1 ^= w[1]; s2 ^= w[2]; s3 ^= w[3]; k = 4;
+      for (r = 1; r < 14; r++) {
+        t0 = T0[s0 >>> 24] ^ T1[(s1 >>> 16) & 255] ^ T2[(s2 >>> 8) & 255] ^ T3[s3 & 255] ^ w[k];
+        t1 = T0[s1 >>> 24] ^ T1[(s2 >>> 16) & 255] ^ T2[(s3 >>> 8) & 255] ^ T3[s0 & 255] ^ w[k + 1];
+        t2 = T0[s2 >>> 24] ^ T1[(s3 >>> 16) & 255] ^ T2[(s0 >>> 8) & 255] ^ T3[s1 & 255] ^ w[k + 2];
+        t3 = T0[s3 >>> 24] ^ T1[(s0 >>> 16) & 255] ^ T2[(s1 >>> 8) & 255] ^ T3[s2 & 255] ^ w[k + 3];
+        s0 = t0; s1 = t1; s2 = t2; s3 = t3; k += 4;
+      }
+      out[0] = ((SBOX[s0 >>> 24] << 24) | (SBOX[(s1 >>> 16) & 255] << 16) | (SBOX[(s2 >>> 8) & 255] << 8) | SBOX[s3 & 255]) ^ w[k];
+      out[1] = ((SBOX[s1 >>> 24] << 24) | (SBOX[(s2 >>> 16) & 255] << 16) | (SBOX[(s3 >>> 8) & 255] << 8) | SBOX[s0 & 255]) ^ w[k + 1];
+      out[2] = ((SBOX[s2 >>> 24] << 24) | (SBOX[(s3 >>> 16) & 255] << 16) | (SBOX[(s0 >>> 8) & 255] << 8) | SBOX[s1 & 255]) ^ w[k + 2];
+      out[3] = ((SBOX[s3 >>> 24] << 24) | (SBOX[(s0 >>> 16) & 255] << 16) | (SBOX[(s1 >>> 8) & 255] << 8) | SBOX[s2 & 255]) ^ w[k + 3];
+    }
+
+    /* ---------- GHASH (4-битные таблицы Шоупа) ---------- */
+    var R4 = [0x0000, 0x1c20, 0x3840, 0x2460, 0x7080, 0x6ca0, 0x48c0, 0x54e0, 0xe100, 0xfd20, 0xd940, 0xc560, 0x9180, 0x8da0, 0xa9c0, 0xb5e0];
+    function ghashTable(h) { // h: 4 слова
+      var T = [], i, j, v = [h[0] >>> 0, h[1] >>> 0, h[2] >>> 0, h[3] >>> 0];
+      T[8] = v.slice();
+      for (i = 4; i > 0; i >>= 1) {
+        var p = T[i * 2], c = p[3] & 1;
+        T[i] = [p[0] >>> 1, ((p[1] >>> 1) | (p[0] << 31)) >>> 0, ((p[2] >>> 1) | (p[1] << 31)) >>> 0, ((p[3] >>> 1) | (p[2] << 31)) >>> 0];
+        if (c) T[i][0] = (T[i][0] ^ 0xe1000000) >>> 0;
+      }
+      T[0] = [0, 0, 0, 0];
+      for (i = 2; i < 16; i <<= 1) for (j = 1; j < i; j++) T[i + j] = [(T[i][0] ^ T[j][0]) >>> 0, (T[i][1] ^ T[j][1]) >>> 0, (T[i][2] ^ T[j][2]) >>> 0, (T[i][3] ^ T[j][3]) >>> 0];
+      var flat = new Uint32Array(64);
+      for (i = 0; i < 16; i++) for (j = 0; j < 4; j++) flat[i * 4 + j] = T[i][j];
+      return flat;
+    }
+    function gmul(Y, T) { // Y: Uint32Array(4), in place
+      var z0 = 0, z1 = 0, z2 = 0, z3 = 0, i, b, nib, rem, idx, word;
+      for (i = 15; i >= 0; i--) {
+        word = Y[i >> 2]; b = (word >>> ((3 - (i & 3)) * 8)) & 255;
+        for (var half = 0; half < 2; half++) {
+          nib = half === 0 ? b & 15 : b >>> 4;
+          rem = z3 & 15;
+          z3 = ((z3 >>> 4) | (z2 << 28)) >>> 0; z2 = ((z2 >>> 4) | (z1 << 28)) >>> 0; z1 = ((z1 >>> 4) | (z0 << 28)) >>> 0; z0 = (z0 >>> 4) ^ (R4[rem] << 16);
+          idx = nib * 4;
+          z0 ^= T[idx]; z1 ^= T[idx + 1]; z2 ^= T[idx + 2]; z3 ^= T[idx + 3];
+        }
+      }
+      Y[0] = z0; Y[1] = z1; Y[2] = z2; Y[3] = z3;
+    }
+    function ghashUpdate(Y, T, data) {
+      var n = data.length, dv = new DataView(data.buffer, data.byteOffset, n), off = 0;
+      for (; off + 16 <= n; off += 16) {
+        Y[0] ^= dv.getUint32(off); Y[1] ^= dv.getUint32(off + 4); Y[2] ^= dv.getUint32(off + 8); Y[3] ^= dv.getUint32(off + 12);
+        gmul(Y, T);
+      }
+      if (off < n) {
+        var last = new Uint8Array(16); last.set(data.subarray(off));
+        var dl = new DataView(last.buffer);
+        Y[0] ^= dl.getUint32(0); Y[1] ^= dl.getUint32(4); Y[2] ^= dl.getUint32(8); Y[3] ^= dl.getUint32(12);
+        gmul(Y, T);
+      }
+    }
+
+    function gcm(key, iv, aad, input, decrypt) {
+      var w = key.w, T = key.T, out4 = new Uint32Array(4);
+      var ivd = new DataView(iv.buffer, iv.byteOffset, 12);
+      var j0 = [ivd.getUint32(0), ivd.getUint32(4), ivd.getUint32(8), 1];
+      var data = decrypt ? input.subarray(0, input.length - 16) : input;
+      var out = new Uint8Array(data.length + (decrypt ? 0 : 16));
+      var Y = new Uint32Array(4);
+      ghashUpdate(Y, T, aad);
+      if (decrypt) ghashUpdate(Y, T, data);
+      // CTR
+      var n = data.length, ctr = 2, dvIn = new DataView(data.buffer, data.byteOffset, n), dvOut = new DataView(out.buffer), off = 0;
+      for (; off + 16 <= n; off += 16, ctr++) {
+        encBlock(w, j0[0], j0[1], j0[2], ctr >>> 0, out4);
+        dvOut.setUint32(off, dvIn.getUint32(off) ^ out4[0]); dvOut.setUint32(off + 4, dvIn.getUint32(off + 4) ^ out4[1]);
+        dvOut.setUint32(off + 8, dvIn.getUint32(off + 8) ^ out4[2]); dvOut.setUint32(off + 12, dvIn.getUint32(off + 12) ^ out4[3]);
+      }
+      if (off < n) {
+        encBlock(w, j0[0], j0[1], j0[2], ctr >>> 0, out4);
+        var ks = new Uint8Array(16), dk = new DataView(ks.buffer);
+        dk.setUint32(0, out4[0]); dk.setUint32(4, out4[1]); dk.setUint32(8, out4[2]); dk.setUint32(12, out4[3]);
+        for (var i = 0; off + i < n; i++) out[off + i] = data[off + i] ^ ks[i];
+      }
+      if (!decrypt) ghashUpdate(Y, T, out.subarray(0, n));
+      var lens = new Uint8Array(16), dl = new DataView(lens.buffer);
+      dl.setUint32(0, Math.floor(aad.length * 8 / 4294967296)); dl.setUint32(4, (aad.length * 8) >>> 0);
+      dl.setUint32(8, Math.floor(n * 8 / 4294967296)); dl.setUint32(12, (n * 8) >>> 0);
+      ghashUpdate(Y, T, lens);
+      encBlock(w, j0[0], j0[1], j0[2], j0[3], out4);
+      var tag = new Uint8Array(16), dt = new DataView(tag.buffer);
+      for (i = 0; i < 4; i++) dt.setUint32(i * 4, (Y[i] ^ out4[i]) >>> 0);
+      if (!decrypt) { out.set(tag, n); return out; }
+      var diff = 0, given = input.subarray(input.length - 16);
+      for (i = 0; i < 16; i++) diff |= tag[i] ^ given[i];
+      if (diff) throw new Error('OperationError');
+      return out;
+    }
+
+    function makeKey(raw) {
+      var w = expandKey(raw), h = new Uint32Array(4);
+      encBlock(w, 0, 0, 0, 0, h);
+      return { w: w, T: ghashTable(h) };
+    }
+    function u8(x) { return x instanceof Uint8Array ? x : new Uint8Array(x.buffer || x, x.byteOffset || 0, x.byteLength); }
+
+    return {
+      deriveKey: function (password, salt, iter, onYield) {
+        return pbkdf2(new TextEncoder().encode(password), u8(salt), iter, onYield).then(makeKey);
+      },
+      encrypt: function (iv, aad, key, data) {
+        return new Promise(function (res) { res(gcm(key, u8(iv), u8(aad), u8(data), false).buffer); });
+      },
+      decrypt: function (iv, aad, key, data) {
+        return new Promise(function (res) { res(gcm(key, u8(iv), u8(aad), u8(data), true).buffer); });
+      },
+      sha256: function (bytes) { return Promise.resolve(digest(u8(bytes)).buffer); }
+    };
+  })();
+
+
+  var nativeSubtle = null;
+  try { nativeSubtle = (window.crypto && window.crypto.subtle) || null; } catch (e) {}
+  var useJS = !nativeSubtle;
+  var MAGIC = [0x48, 0x56, 0x58, 0x33]; // HVX3
+  var VERSION = 3;
+  var ITERATIONS = 2000000;
+  var CHUNK = 4 * 1024 * 1024;
+  var HEADER_LEN = 36;
+  var TAG_LEN = 16;
+  var CONCURRENCY = 4;
+  var HTML_LIMIT = 500 * 1024 * 1024;
+  var FOLD = 32 * 1024 * 1024;
+  var DISK_THRESHOLD = 200 * 1024 * 1024; // от этого объёма результат пишется прямо на диск (если браузер умеет)
+
+  function makeHeader() {
+    var h = new Uint8Array(HEADER_LEN), dv = new DataView(h.buffer);
+    h.set(MAGIC, 0); h[4] = VERSION;
+    dv.setUint32(5, ITERATIONS); dv.setUint32(9, CHUNK);
+    crypto.getRandomValues(h.subarray(13, 36));
+    return h;
+  }
+  function parseHeader(h) {
+    if (h.length < HEADER_LEN) throw new Error('format');
+    for (var i = 0; i < 4; i++) if (h[i] !== MAGIC[i]) throw new Error('format');
+    if (h[4] !== VERSION) throw new Error('format');
+    var dv = new DataView(h.buffer, h.byteOffset, HEADER_LEN);
+    var iter = dv.getUint32(5), chunk = dv.getUint32(9);
+    if (!iter || !chunk || chunk > 256 * 1024 * 1024) throw new Error('format');
+    return { iter: iter, chunk: chunk, salt: h.slice(13, 29), prefix: h.slice(29, 36), raw: h.slice(0, HEADER_LEN) };
+  }
+  function deriveKey(password, salt, iter) {
+    if (useJS) return JSCrypto.deriveKey(password, salt, iter);
+    return nativeSubtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+      return nativeSubtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: iter, hash: 'SHA-256' }, base,
+        { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    }).catch(function () {
+      // WebCrypto есть, но не работает (некоторые оболочки/WebView) — переходим на резервную реализацию
+      useJS = true; showJsNote();
+      return JSCrypto.deriveKey(password, salt, iter);
+    });
+  }
+  function aesEncrypt(iv, aad, key, buf) {
+    return useJS ? JSCrypto.encrypt(iv, aad, key, buf) : nativeSubtle.encrypt({ name: 'AES-GCM', iv: iv, additionalData: aad }, key, buf);
+  }
+  function aesDecrypt(iv, aad, key, buf) {
+    return useJS ? JSCrypto.decrypt(iv, aad, key, buf) : nativeSubtle.decrypt({ name: 'AES-GCM', iv: iv, additionalData: aad }, key, buf);
+  }
+  function sha256(bytes) {
+    if (nativeSubtle) return nativeSubtle.digest('SHA-256', bytes).catch(function () { return JSCrypto.sha256(bytes); });
+    return JSCrypto.sha256(bytes);
+  }
+  function readBlob(b) {
+    if (b.arrayBuffer) return b.arrayBuffer();
+    return new Promise(function (res, rej) {
+      var r = new FileReader();
+      r.onload = function () { res(r.result); };
+      r.onerror = function () { rej(r.error || new Error('read')); };
+      r.readAsArrayBuffer(b);
+    });
+  }
+  function chunkIV(prefix, i, last) {
+    var iv = new Uint8Array(12);
+    iv.set(prefix, 0);
+    new DataView(iv.buffer).setUint32(7, i);
+    iv[11] = last ? 1 : 0;
+    return iv;
+  }
+
+  // Обработка n блоков параллельно, но с выдачей результатов строго по порядку (emit может быть асинхронным)
+  async function orderedPool(n, task, emit) {
+    var inflight = [], next = 0;
+    for (var i = 0; i < n; i++) {
+      while (next < n && next < i + CONCURRENCY) {
+        var p = task(next++);
+        p.catch(function () {});
+        inflight.push(p);
+      }
+      var r = await inflight.shift();
+      await emit(i, r);
+    }
+  }
+
+  // Накопитель в памяти: периодически сворачивает части в Blob, чтобы браузер мог выгрузить их на диск
+  function BlobSink(type) { this.type = type; this.blobs = []; this.pending = []; this.bytes = 0; this.size = 0; }
+  BlobSink.prototype.push = function (part, len) {
+    this.pending.push(part); this.bytes += len; this.size += len;
+    if (this.bytes >= FOLD) this.fold();
+  };
+  BlobSink.prototype.fold = function () {
+    if (this.pending.length) { this.blobs.push(new Blob(this.pending)); this.pending = []; this.bytes = 0; }
+  };
+  BlobSink.prototype.close = function () { this.fold(); return new Blob(this.blobs, { type: this.type }); };
+
+  // Запись напрямую на диск (File System Access API — Chrome, Edge, Opera): размер не ограничен памятью
+  function FileSink(writable) { this.w = writable; this.size = 0; this.pending = []; this.bytes = 0; }
+  FileSink.prototype.push = function (part, len) {
+    this.pending.push(part); this.bytes += len; this.size += len;
+    if (this.bytes >= 8 * 1024 * 1024) return this.flush();
+  };
+  FileSink.prototype.flush = function () {
+    if (!this.pending.length) return Promise.resolve();
+    var b = new Blob(this.pending); this.pending = []; this.bytes = 0;
+    return this.w.write(b);
+  };
+  FileSink.prototype.close = function () { var w = this.w; return this.flush().then(function () { return w.close(); }).then(function () { return null; }); };
+  FileSink.prototype.abort = function () { try { this.w.abort(); } catch (e) {} };
+
+  function b64enc(u8) {
+    if (u8.toBase64) return u8.toBase64();
+    var s = '';
+    for (var i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+    return btoa(s);
+  }
+  function b64dec(str) {
+    str = str.replace(/\s+/g, '');
+    if (Uint8Array.fromBase64) return Uint8Array.fromBase64(str);
+    var bin = atob(str), u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return u;
+  }
+
+  /* ---------- Упаковка: [u32 длина метаданных][JSON][файлы подряд] ---------- */
+  function buildSource(items) {
+    var meta = new TextEncoder().encode(JSON.stringify({ files: items.map(function (f) { return { n: f.name, t: f.type, s: f.size }; }) }));
+    var len = new Uint8Array(4); new DataView(len.buffer).setUint32(0, meta.length);
+    return new Blob([len, meta].concat(items.map(function (f) { return f.blob; })));
+  }
+
+  function Unpacker(makeSink) { this.head = new Uint8Array(0); this.files = null; this.idx = -1; this.left = 0; this.makeSink = makeSink; }
+  Unpacker.prototype.advance = async function () {
+    if (this.idx >= 0 && this.idx < this.files.length) { var f = this.files[this.idx]; f.result = await f.sink.close(); }
+    this.idx++;
+    if (this.idx < this.files.length) {
+      var nf = this.files[this.idx];
+      nf.sink = await this.makeSink(nf);
+      this.left = nf.size;
+    }
+  };
+  Unpacker.prototype.push = async function (u8) {
+    var off = 0;
+    if (!this.files) {
+      var merged = new Uint8Array(this.head.length + u8.length);
+      merged.set(this.head); merged.set(u8, this.head.length);
+      if (merged.length < 4) { this.head = merged; return; }
+      var mlen = new DataView(merged.buffer).getUint32(0);
+      if (mlen > 64 * 1024 * 1024) throw new Error('format');
+      if (merged.length < 4 + mlen) { this.head = merged; return; }
+      var meta = JSON.parse(new TextDecoder().decode(merged.subarray(4, 4 + mlen)));
+      this.files = meta.files.map(function (f) { return { name: String(f.n), type: f.t || 'application/octet-stream', size: +f.s }; });
+      this.head = null; u8 = merged; off = 4 + mlen;
+      await this.advance();
+    }
+    while (true) {
+      while (this.idx < this.files.length && this.left === 0) await this.advance();
+      if (off >= u8.length) break;
+      if (this.idx >= this.files.length) throw new Error('format');
+      var take = Math.min(this.left, u8.length - off);
+      await this.files[this.idx].sink.push(u8.subarray(off, off + take), take);
+      off += take; this.left -= take;
+    }
+  };
+  Unpacker.prototype.finish = async function () {
+    if (!this.files) throw new Error('format');
+    while (this.idx < this.files.length && this.left === 0) await this.advance();
+    if (this.idx < this.files.length) throw new Error('format');
+    return this.files.map(function (f) { return { name: f.name, type: f.type, size: f.size, blob: f.result }; });
+  };
+  Unpacker.prototype.abort = function () {
+    if (this.files && this.idx >= 0 && this.idx < this.files.length && this.files[this.idx].sink && this.files[this.idx].sink.abort) this.files[this.idx].sink.abort();
+  };
+
+  /* ---------- Шифрование ---------- */
+  function encrypt(source, password, asHtml, sink, onKeyReady, onBytes) {
+    var header = makeHeader(), h = parseHeader(header);
+    var total = source.size, n = Math.max(1, Math.ceil(total / CHUNK));
+    var parts = TEMPLATE.split(MARKER);
+    if (asHtml && parts.length !== 2) return Promise.reject(new Error('template'));
+    var ht = asHtml ? CHUNK_TAG_OPEN + b64enc(header) + CHUNK_TAG_CLOSE : '';
+    return Promise.resolve(asHtml ? sink.push(parts[0], parts[0].length) : sink.push(header, HEADER_LEN)).then(function () {
+      return asHtml ? sink.push(ht, ht.length) : null;
+    }).then(function () {
+      return deriveKey(password, h.salt, h.iter);
+    }).then(function (key) {
+      onKeyReady();
+      var processed = 0;
+      return orderedPool(n, function (i) {
+        var start = i * CHUNK, end = Math.min(total, start + CHUNK);
+        return readBlob(source.slice(start, end)).then(function (buf) {
+          return aesEncrypt(chunkIV(h.prefix, i, i === n - 1), header, key, buf);
+        }).then(function (ct) {
+          var u = new Uint8Array(ct);
+          if (!asHtml) return { part: u, len: u.length, plain: end - start };
+          var s = CHUNK_TAG_OPEN + b64enc(u) + CHUNK_TAG_CLOSE;
+          return { part: s, len: s.length, plain: end - start };
+        });
+      }, function (i, r) {
+        processed += r.plain;
+        onBytes(processed, total);
+        return sink.push(r.part, r.len);
+      });
+    }).then(function () {
+      return asHtml ? sink.push(parts[1], parts[1].length) : null;
+    }).then(function () { return sink.close(); });
+  }
+
+  /* ---------- Расшифровка ----------
+     src = { header: Uint8Array, count: число блоков, chunk(i) -> Promise<Uint8Array>, total: байт шифротекста } */
+  function decrypt(src, password, makeSink, onKeyReady, onBytes) {
+    var h;
+    try { h = parseHeader(src.header); } catch (e) { return Promise.reject(new Error('format')); }
+    var unpacker = new Unpacker(makeSink), n = src.count, processed = 0;
+    if (n < 1) return Promise.reject(new Error('format'));
+    return deriveKey(password, h.salt, h.iter).then(function (key) {
+      function task(i) {
+        return src.chunk(i).then(function (ct) {
+          return aesDecrypt(chunkIV(h.prefix, i, i === n - 1), h.raw, key, ct)
+            .then(function (pt) { return { pt: new Uint8Array(pt), clen: ct.length }; },
+                  function () { throw new Error(i === 0 ? 'password' : 'corrupt'); });
+        });
+      }
+      function emit(r) { processed += r.clen; onBytes(processed, src.total); return unpacker.push(r.pt); }
+      // Первый блок проверяем отдельно: так неверный пароль надёжно отличается от повреждения
+      return task(0).then(function (r) {
+        onKeyReady();
+        return Promise.resolve(emit(r)).then(function () { return orderedPool(n - 1, function (i) { return task(i + 1); }, function (i, r2) { return emit(r2); }); });
+      });
+    }).then(function () { return unpacker.finish(); }, function (e) { unpacker.abort(); throw e; });
+  }
+
+  function embeddedSource() {
+    var els = document.querySelectorAll('script[type="application/x-hypervault"]');
+    if (!els.length) return null;
+    var total = 0;
+    for (var i = 1; i < els.length; i++) total += Math.floor(els[i].textContent.length * 3 / 4);
+    return {
+      header: b64dec(els[0].textContent), count: els.length - 1, total: total,
+      chunk: function (i) { return Promise.resolve(b64dec(els[i + 1].textContent)); }
+    };
+  }
+  function fileSource(file) {
+    return readBlob(file.slice(0, HEADER_LEN)).then(function (hb) {
+      var header = new Uint8Array(hb), h = parseHeader(header);
+      var csz = h.chunk + TAG_LEN, body = file.size - HEADER_LEN;
+      return {
+        header: header, count: Math.ceil(body / csz), total: body,
+        chunk: function (i) {
+          var s = HEADER_LEN + i * csz;
+          return readBlob(file.slice(s, Math.min(file.size, s + csz))).then(function (b) { return new Uint8Array(b); });
+        }
+      };
+    });
+  }
+
+  /* =====================================================================
+     ЛОКАЛИЗАЦИЯ
+     ===================================================================== */
+  var I18N = {
+    ru: {
+      title: 'Hypervault — шифрование файлов',
+      vaultTitle: 'Hypervault — защищённое хранилище',
+      tagline: 'Шифрование файлов прямо в браузере, без интернета и установки программ. AES-256 — быстро даже для больших файлов.',
+      tabEnc: 'Зашифровать', tabDec: 'Открыть файл .hvx',
+      step1: '1. Добавьте файлы', step2: '2. Пароль и формат',
+      drop: 'Перетащите файлы сюда', or: 'или', browse: 'Выбрать файлы', insertText: 'Вставить текст', remove: 'Удалить',
+      password: 'Пароль', password2: 'Повторите пароль', showPw: 'Показать пароль',
+      pwNote: 'Пароль невозможно восстановить. Если вы его забудете, доступ к файлам будет потерян навсегда.',
+      fmtHtml: 'HTML-хранилище', fmtHtmlDesc: 'Открывается само в любом браузере. Рекомендуется до 500 МБ.',
+      fmtHvx: 'Файл .hvx', fmtHvxDesc: 'Для больших объёмов (гигабайты). Открывается через Hypervault → «Открыть файл .hvx».',
+      bigHint: 'Объём больше 500 МБ — для него лучше подходит формат .hvx: HTML такого размера браузер может не открыть.',
+      lock: 'Зашифровать и сохранить',
+      total: 'Всего: {n} {files}, {size}',
+      errNoFiles: 'Добавьте хотя бы один файл.', errPw: 'Введите пароль.', errPw2: 'Повторите пароль.', errMismatch: 'Пароли не совпадают.',
+      errEncrypt: 'Ошибка шифрования: {msg}',
+      errNoCrypto: 'Браузер не даёт доступ к шифрованию. Откройте файл напрямую с диска (двойным щелчком) в Chrome, Edge, Firefox или Safari.',
+      savedHtml: 'Готово за {time}. Хранилище сохранено как «{name}» ({size}). Пароль передавайте получателю отдельно от файла.',
+      savedHvx: 'Готово за {time}. Сохранено как «{name}» ({size}). Чтобы открыть: Hypervault → «Открыть файл .hvx».',
+      pKey: 'Получение ключа из пароля…', pEnc: 'Шифрование', pDec: 'Расшифровка', pSave: 'Сохранение…',
+      eta: 'осталось ~{t}',
+      vaultHead: 'Защищённое хранилище', hvxHead: 'Открыть файл .hvx',
+      vaultHint: 'Это зашифрованное хранилище Hypervault. Введите пароль, чтобы получить доступ к файлам.',
+      hvxHint: 'Выберите или перетащите зашифрованный файл .hvx и введите пароль.',
+      chooseHvx: 'Выбрать файл .hvx', noHvx: 'Файл не выбран',
+      errNoHvx: 'Выберите файл .hvx.', errFormat: 'Это не файл Hypervault или он создан другой версией.',
+      unlock: 'Открыть', wrongPw: 'Неверный пароль.', corrupt: 'Файл повреждён или изменён.',
+      opened: 'Открыто за {time}.',
+      toFolder: 'Сохранять сразу в папку — для очень больших файлов, без нагрузки на память',
+      savedFolder: 'Готово за {time}. Файлы сохранены в папку «{dir}».', savedMark: '✓ сохранён в папку',
+      errFolder: 'Не удалось записать файл: {msg}',
+      inVault: '{n} {files}, {size}', relock: 'Заблокировать', view: 'Просмотр', download: 'Скачать',
+      textModal: 'Вставить текст', fileNamePh: 'заметка.txt', textPh: 'Введите текст…',
+      cancel: 'Отмена', add: 'Добавить', close: 'Закрыть', emptyText: 'Текст пустой.', noteName: 'заметка',
+      tooBig: 'Файл слишком большой для просмотра. Скачайте его.',
+      leave: 'Идёт шифрование. Если закрыть страницу, результат будет потерян.',
+      foreign: 'В этот файл добавлен посторонний код — обычно так бывает после скачивания через сайт (например, Perplexity). Он заблокирован и в хранилища не попадает, но надёжнее пользоваться оригинальным Hypervault.html.',
+      helpTitle: 'Инструкция',
+      webviewWarn: 'Похоже, Hypervault открыт внутри другого приложения (WebView). Если файл не сохранился, эта оболочка не поддерживает загрузки. Откройте Hypervault.html в браузере (Chrome, Firefox, Safari) или используйте приложение Hypervault для Android.',
+      codeWarn: 'Внимание: код приложения отличается от оригинала (отпечаток не совпадает). Не вводите важные пароли — используйте оригинальный Hypervault.html.',
+      jsNote: 'Встроенное шифрование браузера здесь недоступно — используется резервная реализация (совместимая, но медленнее: ~40 МБ/с).',
+      fpLabel: 'Отпечаток кода',
+      themeAuto: 'Тема: как в системе', themeLight: 'Тема: светлая', themeDark: 'Тема: тёмная',
+      footer: 'Работает полностью офлайн · AES-256-GCM + PBKDF2-SHA256 (2 млн итераций) · Основано на Hypervault (Caleb Madrigal)',
+      x: '{x}', files: ['файл', 'файла', 'файлов'], units: ['Б', 'КБ', 'МБ', 'ГБ', 'ТБ'], sec: 'с', min: 'мин'
+    },
+    en: {
+      title: 'Hypervault — file encryption',
+      vaultTitle: 'Hypervault — locked vault',
+      tagline: 'In-browser file encryption — no internet or installation needed. AES-256, fast even for large files.',
+      tabEnc: 'Encrypt', tabDec: 'Open .hvx file',
+      step1: '1. Add files', step2: '2. Password and format',
+      drop: 'Drag files here', or: 'or', browse: 'Select files', insertText: 'Insert text', remove: 'Remove',
+      password: 'Password', password2: 'Repeat password', showPw: 'Show password',
+      pwNote: 'The password cannot be recovered. If you forget it, the files are lost forever.',
+      fmtHtml: 'HTML vault', fmtHtmlDesc: 'Opens by itself in any browser. Recommended up to 500 MB.',
+      fmtHvx: '.hvx file', fmtHvxDesc: 'For large data (gigabytes). Open it with Hypervault → “Open .hvx file”.',
+      bigHint: 'More than 500 MB — the .hvx format is a better fit: a browser may fail to open an HTML file this large.',
+      lock: 'Encrypt and save',
+      total: 'Total: {n} {files}, {size}',
+      errNoFiles: 'Add at least one file.', errPw: 'Enter a password.', errPw2: 'Repeat the password.', errMismatch: 'Passwords don\u2019t match.',
+      errEncrypt: 'Encryption error: {msg}',
+      errNoCrypto: 'The browser does not allow cryptography here. Open the file directly from disk (double-click) in Chrome, Edge, Firefox or Safari.',
+      savedHtml: 'Done in {time}. The vault was saved as “{name}” ({size}). Send the password separately from the file.',
+      savedHvx: 'Done in {time}. Saved as “{name}” ({size}). To open: Hypervault → “Open .hvx file”.',
+      pKey: 'Deriving key from password…', pEnc: 'Encrypting', pDec: 'Decrypting', pSave: 'Saving…',
+      eta: '~{t} left',
+      vaultHead: 'Locked vault', hvxHead: 'Open .hvx file',
+      vaultHint: 'This is an encrypted Hypervault. Enter the password to access the files inside.',
+      hvxHint: 'Select or drop an encrypted .hvx file and enter the password.',
+      chooseHvx: 'Choose .hvx file', noHvx: 'No file selected',
+      errNoHvx: 'Choose a .hvx file.', errFormat: 'This is not a Hypervault file or it was made by another version.',
+      unlock: 'Unlock', wrongPw: 'Wrong password.', corrupt: 'The file is damaged or was modified.',
+      opened: 'Opened in {time}.',
+      toFolder: 'Save straight to a folder — for very large files, no memory load',
+      savedFolder: 'Done in {time}. Files were saved to the “{dir}” folder.', savedMark: '✓ saved to folder',
+      errFolder: 'Could not write the file: {msg}',
+      inVault: '{n} {files}, {size}', relock: 'Lock', view: 'View', download: 'Download',
+      textModal: 'Insert text', fileNamePh: 'note.txt', textPh: 'Type your text…',
+      cancel: 'Cancel', add: 'Add', close: 'Close', emptyText: 'The text is empty.', noteName: 'note',
+      tooBig: 'The file is too large to preview. Download it instead.',
+      leave: 'Encryption is in progress. Closing the page will lose the result.',
+      foreign: 'Foreign code was added to this file — usually after downloading it through a website. It is blocked and never gets into vaults, but it is safer to use the original Hypervault.html.',
+      helpTitle: 'How to use',
+      webviewWarn: 'Hypervault seems to be running inside another app (WebView). If the file was not saved, that wrapper does not support downloads. Open Hypervault.html in a browser (Chrome, Firefox, Safari) or use the Hypervault Android app.',
+      codeWarn: 'Warning: the app code differs from the original (fingerprint mismatch). Do not enter important passwords — use the original Hypervault.html.',
+      jsNote: 'Built-in browser cryptography is unavailable here — a fallback implementation is used (compatible but slower: ~40 MB/s).',
+      fpLabel: 'Code fingerprint',
+      themeAuto: 'Theme: system', themeLight: 'Theme: light', themeDark: 'Theme: dark',
+      footer: 'Works fully offline · AES-256-GCM + PBKDF2-SHA256 (2M iterations) · Based on Hypervault by Caleb Madrigal',
+      x: '{x}', files: ['file', 'files', 'files'], units: ['B', 'KB', 'MB', 'GB', 'TB'], sec: 's', min: 'min'
+    }
+  };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  var lang = I18N[store('hv-lang')] ? store('hv-lang') : 'ru';
+
+  function t(key, vars) {
+    var s = I18N[lang][key];
+    if (s == null) s = I18N.ru[key] || key;
+    if (vars) s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; });
+    return s;
+  }
+  function plural(n, forms) {
+    if (lang !== 'ru') return n === 1 ? forms[0] : forms[1];
+    var a = n % 10, b = n % 100;
+    if (a === 1 && b !== 11) return forms[0];
+    if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return forms[1];
+    return forms[2];
+  }
+  function filesWord(n) { return plural(n, I18N[lang].files); }
+  function num(v, d) { var s = v.toFixed(d).replace(/\.0+$/, ''); return lang === 'ru' ? s.replace('.', ',') : s; }
+  function fmtSize(bytes) {
+    var u = I18N[lang].units;
+    if (!bytes) return '0 ' + u[0];
+    var i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), u.length - 1), v = bytes / Math.pow(1024, i);
+    return (i === 0 ? String(v) : num(v, v < 10 ? 1 : 0)) + ' ' + u[i];
+  }
+  function fmtTime(sec) {
+    if (sec < 60) return num(sec, sec < 10 ? 1 : 0) + ' ' + t('sec');
+    var m = Math.floor(sec / 60), s = Math.round(sec % 60);
+    return m + ' ' + t('min') + ' ' + s + ' ' + t('sec');
+  }
+  function clock(sec) { var m = Math.floor(sec / 60), s = Math.floor(sec % 60); return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
+
+  /* ---------- DOM ---------- */
+  function $(id) { return document.getElementById(id); }
+  function qsa(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  var messages = {};
+  function setMsg(id, key, vars) { messages[id] = key ? { key: key, vars: vars } : null; renderMsg(id); }
+  function renderMsg(id) {
+    var m = messages[id], node = $(id);
+    if (!node) return;
+    node.textContent = m ? t(m.key, typeof m.vars === 'function' ? m.vars() : m.vars) : '';
+    node.hidden = !m;
+  }
+
+  /* ---------- Тема ---------- */
+  var THEMES = ['auto', 'light', 'dark'];
+  var theme = THEMES.indexOf(store('hv-theme')) >= 0 ? store('hv-theme') : 'auto';
+  function applyTheme() {
+    if (theme === 'auto') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', theme);
+    var b = $('btn-theme');
+    b.setAttribute('data-mode', theme);
+    b.title = t(theme === 'auto' ? 'themeAuto' : theme === 'light' ? 'themeLight' : 'themeDark');
+    b.setAttribute('aria-label', b.title);
+  }
+  $('btn-theme').addEventListener('click', function () {
+    theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
+    store('hv-theme', theme); applyTheme();
+  });
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.title = t(isVault ? 'vaultTitle' : 'title');
+    qsa('[data-i18n]').forEach(function (n) { n.textContent = t(n.getAttribute('data-i18n')); });
+    qsa('[data-i18n-ph]').forEach(function (n) { n.placeholder = t(n.getAttribute('data-i18n-ph')); });
+    qsa('[data-i18n-title]').forEach(function (n) { n.title = t(n.getAttribute('data-i18n-title')); n.setAttribute('aria-label', n.title); });
+    qsa('.lang button').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+    qsa('[data-help]').forEach(function (n) { n.hidden = n.getAttribute('data-help') !== lang; });
+    Object.keys(messages).forEach(renderMsg);
+    applyTheme();
+    renderFileList(); renderOpened();
+    if (hvxFile) $('hvx-name').textContent = hvxFile.name + ' · ' + fmtSize(hvxFile.size);
+    else $('hvx-name').textContent = t('noHvx');
+  }
+  qsa('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { lang = b.getAttribute('data-lang'); store('hv-lang', lang); applyLang(); });
+  });
+
+  /* ---------- Прогресс и таймер ---------- */
+  function Progress(prefix, stageKey) {
+    this.box = $(prefix + '-progress'); this.bar = this.box.querySelector('.bar span');
+    this.labelId = prefix + '-progress-label'; this.stageKey = stageKey;
+    this.start = performance.now(); this.done = 0; this.total = 0; this.phase = 'key'; this.bytesStart = 0;
+    var self = this;
+    this.box.hidden = false; this.box.classList.add('indeterminate'); this.bar.style.width = '0';
+    this.timer = setInterval(function () { self.render(); }, 250);
+    this.render();
+  }
+  Progress.prototype.elapsed = function () { return (performance.now() - this.start) / 1000; };
+  Progress.prototype.keyReady = function () { this.phase = 'data'; this.dataStart = performance.now(); this.box.classList.remove('indeterminate'); this.render(); };
+  Progress.prototype.bytes = function (done, total) { this.done = done; this.total = total; };
+  Progress.prototype.saving = function () { this.phase = 'save'; this.render(); };
+  Progress.prototype.render = function () {
+    var self = this;
+    if (this.phase === 'data' && this.total) this.bar.style.width = (100 * this.done / this.total).toFixed(1) + '%';
+    if (this.phase === 'save') this.bar.style.width = '100%';
+    setMsg(this.labelId, 'x', function () {
+      var parts = [clock(self.elapsed())];
+      if (self.phase === 'key') parts.unshift(t('pKey'));
+      else if (self.phase === 'save') parts.unshift(t('pSave'));
+      else {
+        var pct = self.total ? Math.floor(100 * self.done / self.total) : 0;
+        parts.unshift(t(self.stageKey) + ' ' + pct + '%');
+        var dt = (performance.now() - self.dataStart) / 1000;
+        if (dt > 0.5 && self.done) {
+          var speed = self.done / dt;
+          parts.push(fmtSize(speed) + '/' + t('sec'));
+          if (self.done < self.total) parts.push(t('eta', { t: clock((self.total - self.done) / speed) }));
+        }
+      }
+      return { x: parts.join(' · ') };
+    });
+  };
+  Progress.prototype.stop = function () {
+    clearInterval(this.timer); this.box.hidden = true; this.bar.style.width = '0';
+    setMsg(this.labelId, null);
+    return this.elapsed();
+  };
+
+  function bindShowPw(cb, ids) {
+    $(cb).addEventListener('change', function () { var ty = this.checked ? 'text' : 'password'; ids.forEach(function (id) { $(id).type = ty; }); });
+  }
+  /* ---------- Сохранение: мост Android → File System Access → «Поделиться» → скачивание ---------- */
+  var NATIVE_FLUSH = 3 * 1024 * 1024;
+  var Native = null;
+  try { if (window.HypervaultNative && typeof window.HypervaultNative.write === 'function') Native = window.HypervaultNative; } catch (e) {}
+  var UA = navigator.userAgent || '';
+  var isWebView = /; wv\)/.test(UA) || (/Android/.test(UA) && /Version\/\d/.test(UA) && /Chrome\//.test(UA)) ||
+                  (/iPhone|iPad|iPod/.test(UA) && !/Safari\//.test(UA));
+  var nativeReq = {}, nativeSeq = 0;
+  window.__hvNativeCallback = function (id, handle, err) {
+    var r = nativeReq[id];
+    if (!r) return;
+    delete nativeReq[id];
+    if (err) { var e = new Error(err === 'cancel' ? 'cancel' : err); e.name = err === 'cancel' ? 'AbortError' : 'NativeError'; r.reject(e); }
+    else r.resolve(handle);
+  };
+  function nativeAsync(method) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    return new Promise(function (res, rej) {
+      var id = 'r' + (++nativeSeq);
+      nativeReq[id] = { resolve: res, reject: rej };
+      try { Native[method].apply(Native, [id].concat(args)); } catch (e) { delete nativeReq[id]; rej(e); }
+    });
+  }
+  function nativeCheck(r) { if (r && String(r).charAt(0) === '!') throw new Error(String(r).slice(1)); return r; }
+
+  // Потоковая запись через Android-мост: данные уходят на диск блоками, память не растёт
+  function NativeSink(handle) { this.h = handle; this.size = 0; this.pending = []; this.bytes = 0; }
+  NativeSink.prototype.push = function (part, len) {
+    var u = typeof part === 'string' ? new TextEncoder().encode(part) : part;
+    this.pending.push(u); this.bytes += u.length; this.size += u.length;
+    if (this.bytes >= NATIVE_FLUSH) return this.flush();
+  };
+  NativeSink.prototype.flush = function () {
+    var self = this;
+    if (!this.pending.length) return Promise.resolve();
+    var all = new Uint8Array(this.bytes), off = 0;
+    this.pending.forEach(function (p) { all.set(p, off); off += p.length; });
+    this.pending = []; this.bytes = 0;
+    return new Promise(function (res, rej) {
+      try {
+        for (var i = 0; i < all.length; i += NATIVE_FLUSH) nativeCheck(Native.write(self.h, b64enc(all.subarray(i, i + NATIVE_FLUSH))));
+        setTimeout(res, 0);
+      } catch (e) { rej(e); }
+    });
+  };
+  NativeSink.prototype.close = function () {
+    var h = this.h;
+    return this.flush().then(function () { nativeCheck(Native.close(h)); return null; });
+  };
+  NativeSink.prototype.abort = function () { try { Native.abort(this.h); } catch (e) {} };
+
+  function pipeBlob(blob, sink) {
+    var off = 0;
+    function next() {
+      if (off >= blob.size) return sink.close();
+      var end = Math.min(blob.size, off + NATIVE_FLUSH);
+      return readBlob(blob.slice(off, end)).then(function (b) { off = end; return sink.push(new Uint8Array(b), b.byteLength); }).then(next);
+    }
+    return next().catch(function (e) { if (sink.abort) sink.abort(); throw e; });
+  }
+
+  var webviewWarned = false;
+  // Сохраняет готовый Blob наиболее надёжным доступным способом
+  function saveBlob(blob, name) {
+    if (Native) {
+      return nativeAsync('createFile', name, blob.type || 'application/octet-stream')
+        .then(function (h) { return pipeBlob(blob, new NativeSink(h)); })
+        .then(function () { return 'saved'; }, function (e) { if (e && e.name === 'AbortError') return 'cancel'; throw e; });
+    }
+    if (isWebView && navigator.canShare && window.File) {
+      try {
+        var file = new File([blob], name, { type: blob.type || 'application/octet-stream' });
+        if (navigator.canShare({ files: [file] })) {
+          return navigator.share({ files: [file] }).then(function () { return 'shared'; }, function (e) { if (e && e.name === 'AbortError') return 'cancel'; downloadBlob(blob, name); return 'download'; });
+        }
+      } catch (e) {}
+    }
+    downloadBlob(blob, name);
+    if (isWebView && !webviewWarned) { webviewWarned = true; $('webview-warn').hidden = false; }
+    return Promise.resolve('download');
+  }
+
+  function downloadBlob(blob, name) {
+    var url = URL.createObjectURL(blob), a = el('a');
+    a.href = url; a.download = name; a.style.display = 'none';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 10 * 60 * 1000);
+  }
+
+  /* ---------- Модальные окна ---------- */
+  var viewUrl = null;
+  function openModal(id) { $(id).hidden = false; var f = $(id).querySelector('[autofocus]'); if (f) f.focus(); }
+  function closeModal(id) {
+    $(id).hidden = true;
+    if (id === 'modal-view') { $('view-body').textContent = ''; if (viewUrl) { URL.revokeObjectURL(viewUrl); viewUrl = null; } }
+  }
+  qsa('.modal').forEach(function (m) {
+    m.addEventListener('click', function (e) { if (e.target === m) closeModal(m.id); });
+    qsa('#' + m.id + ' [data-close]').forEach(function (b) { b.addEventListener('click', function () { closeModal(m.id); }); });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') qsa('.modal').forEach(function (m) { if (!m.hidden) closeModal(m.id); }); });
+
+  var IMG_TYPES = /^image\/(png|jpe?g|gif|webp|bmp|svg\+xml|avif|x-icon|vnd\.microsoft\.icon)$/;
+  var TEXT_EXT = /\.(txt|md|csv|tsv|json|xml|log|ini|cfg|conf|ya?ml|html?|css|js|ts|py|sh|bat|sql)$/i;
+  function isImage(f) { return IMG_TYPES.test(f.type); }
+  function isText(f) { return /^text\//.test(f.type) || /json|xml|javascript/.test(f.type) || TEXT_EXT.test(f.name); }
+
+  function showViewer(f) {
+    var body = $('view-body');
+    body.textContent = ''; $('view-title').textContent = f.name;
+    $('view-download').onclick = function () { saveBlob(f.blob, f.name).catch(function () {}); };
+    if (isImage(f)) {
+      viewUrl = URL.createObjectURL(f.blob);
+      var img = el('img'); img.src = viewUrl; img.alt = f.name; body.appendChild(img);
+      openModal('modal-view');
+    } else if (f.size > 5 * 1024 * 1024) {
+      body.appendChild(el('p', 'muted', t('tooBig'))); openModal('modal-view');
+    } else {
+      readBlob(f.blob).then(function (b) { body.appendChild(el('pre', null, new TextDecoder('utf-8').decode(b))); openModal('modal-view'); });
+    }
+  }
+
+  function fileIcon(f) {
+    var box = el('div', 'thumb');
+    box.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 2h8l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    var ext = (f.name.match(/\.([a-z0-9]{1,4})$/i) || [])[1];
+    if (ext) box.appendChild(el('span', 'ext', ext.toUpperCase()));
+    return box;
+  }
+
+  /* ---------- Состояние ---------- */
+  var embedded = embeddedSource();
+  var isVault = !!embedded;
+  var busy = false;
+  var items = [], nextId = 1;
+  var opened = null, thumbUrls = [];
+  var hvxFile = null;
+
+  function setBusy(v) {
+    busy = v;
+    qsa('main button, main input').forEach(function (n) { n.disabled = v; });
+    document.body.classList.toggle('busy', v);
+    if (Native && Native.setBusy) { try { Native.setBusy(!!v); } catch (e) {} }
+    if (!v) renderFileList();
+  }
+  window.addEventListener('beforeunload', function (e) { if (busy) { e.preventDefault(); e.returnValue = t('leave'); return e.returnValue; } });
+  document.addEventListener('dragover', function (e) { e.preventDefault(); });
+
+  /* =====================================================================
+     ШИФРОВАНИЕ
+     ===================================================================== */
+  function totalSize() { return items.reduce(function (s, f) { return s + f.size; }, 0); }
+
+  function renderFileList() {
+    if (isVault) return;
+    var list = $('file-list');
+    list.textContent = '';
+    items.forEach(function (f) {
+      var li = el('li', 'file');
+      li.appendChild(fileIcon(f));
+      var info = el('div', 'file-info');
+      info.appendChild(el('div', 'file-name', f.name));
+      info.appendChild(el('div', 'file-size', fmtSize(f.size)));
+      li.appendChild(info);
+      var rm = el('button', 'icon-btn', '\u00d7');
+      rm.type = 'button'; rm.title = t('remove'); rm.setAttribute('aria-label', t('remove')); rm.disabled = busy;
+      rm.addEventListener('click', function () { items = items.filter(function (x) { return x.id !== f.id; }); renderFileList(); });
+      li.appendChild(rm);
+      list.appendChild(li);
+    });
+    $('drop-empty').hidden = items.length > 0;
+    list.hidden = items.length === 0;
+    var total = totalSize();
+    $('summary').textContent = items.length ? t('total', { n: items.length, files: filesWord(items.length), size: fmtSize(total) }) : '';
+    $('big-hint').hidden = !(total > HTML_LIMIT && $('fmt-html').checked);
+  }
+
+  function addFiles(list) {
+    if (busy) return;
+    Array.prototype.forEach.call(list, function (file) {
+      if (!file.size && !file.type) return; // скорее всего папка
+      items.push({ id: nextId++, name: file.name, type: file.type || 'application/octet-stream', size: file.size, blob: file });
+    });
+    setMsg('enc-error', null); setMsg('enc-status', null);
+    if (totalSize() > HTML_LIMIT) $('fmt-hvx').checked = true;
+    renderFileList();
+  }
+
+  function stamp() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '_' + p(d.getHours()) + '-' + p(d.getMinutes());
+  }
+
+  function lockVault() {
+    if (busy) return;
+    setMsg('enc-status', null);
+    var pw = $('pw').value, err = null;
+    if (!items.length) err = 'errNoFiles';
+    else if (pw === '') err = 'errPw';               // длина пароля не ограничивается — нужен хотя бы один символ
+    else if ($('pw2').value === '') err = 'errPw2';
+    else if (pw !== $('pw2').value) err = 'errMismatch';
+    setMsg('enc-error', err);
+    if (err) return;
+
+    var asHtml = $('fmt-html').checked;
+    var name = 'hypervault_' + stamp() + (asHtml ? '.html' : '.hvx');
+    var type = asHtml ? 'text/html;charset=utf-8' : 'application/octet-stream';
+
+    function run(sink, finalName) {
+      var progress = new Progress('enc', 'pEnc');
+      setBusy(true);
+      encrypt(buildSource(items), pw, asHtml, sink, function () { progress.keyReady(); }, function (d, tt) { progress.bytes(d, tt); })
+        .then(function (blob) {
+          progress.saving();
+          return (blob ? saveBlob(blob, finalName) : Promise.resolve('saved')).then(function (how) {
+            var size = sink.size, time = progress.stop();
+            setBusy(false);
+            if (how === 'cancel') return;
+            setMsg('enc-status', asHtml ? 'savedHtml' : 'savedHvx', function () { return { name: finalName, size: fmtSize(size), time: fmtTime(time) }; });
+          });
+        })
+        .catch(function (e) {
+          if (sink.abort) sink.abort();
+          progress.stop(); setBusy(false);
+          setMsg('enc-error', 'errEncrypt', { msg: (e && e.message) || String(e) });
+        });
+    }
+
+    // Android-приложение: всегда пишем прямо в файл через мост
+    if (Native) {
+      nativeAsync('createFile', name, type).then(function (h) { run(new NativeSink(h), name); }, function (e) {
+        if (!e || e.name !== 'AbortError') setMsg('enc-error', 'errEncrypt', { msg: (e && e.message) || String(e) });
+      });
+    // Большие объёмы — сразу на диск (Chrome/Edge), иначе через память и обычное скачивание
+    } else if (window.showSaveFilePicker && totalSize() > DISK_THRESHOLD) {
+      window.showSaveFilePicker({ suggestedName: name, types: [asHtml
+        ? { description: 'HTML', accept: { 'text/html': ['.html'] } }
+        : { description: 'Hypervault', accept: { 'application/octet-stream': ['.hvx'] } }] })
+        .then(function (handle) { return handle.createWritable().then(function (w) { return { w: w, name: handle.name }; }); })
+        .then(function (r) { run(new FileSink(r.w), r.name); },
+              function (e) { if (!e || e.name !== 'AbortError') run(new BlobSink(type), name); });
+    } else run(new BlobSink(type), name);
+  }
+
+  function initEncrypt() {
+    $('tabs').hidden = false;
+    $('enc').hidden = false;
+    var input = $('file-input');
+    $('btn-browse').addEventListener('click', function () { input.click(); });
+    $('drop-browse').addEventListener('click', function () { input.click(); });
+    input.addEventListener('change', function () { addFiles(input.files); input.value = ''; });
+    [$('fmt-html'), $('fmt-hvx')].forEach(function (r) { r.addEventListener('change', renderFileList); });
+
+    var dz = $('dropzone'), depth = 0;
+    document.addEventListener('dragenter', function (e) {
+      if (e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0) { depth++; dz.classList.add('hover'); $('hvx-drop').classList.add('hover'); }
+    });
+    document.addEventListener('dragleave', function () { depth = Math.max(0, depth - 1); if (!depth) { dz.classList.remove('hover'); $('hvx-drop').classList.remove('hover'); } });
+    document.addEventListener('drop', function (e) {
+      e.preventDefault();
+      depth = 0; dz.classList.remove('hover'); $('hvx-drop').classList.remove('hover');
+      if (!e.dataTransfer || !e.dataTransfer.files.length) return;
+      if (!$('dec').hidden) setHvx(e.dataTransfer.files[0]);
+      else addFiles(e.dataTransfer.files);
+    });
+
+    $('btn-text').addEventListener('click', function () {
+      $('text-name').value = ''; $('text-body').value = ''; setMsg('text-error', null); openModal('modal-text');
+    });
+    $('text-add').addEventListener('click', function () {
+      var text = $('text-body').value;
+      if (!text) { setMsg('text-error', 'emptyText'); return; }
+      var name = $('text-name').value.trim().replace(/[\\/:*?"<>|]+/g, '_');
+      if (!name) name = t('noteName') + '_' + stamp();
+      if (!/\.[^.]+$/.test(name)) name += '.txt';
+      var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      items.push({ id: nextId++, name: name, type: 'text/plain;charset=utf-8', size: blob.size, blob: blob });
+      setMsg('enc-error', null); setMsg('enc-status', null);
+      renderFileList(); closeModal('modal-text');
+    });
+
+    bindShowPw('showpw', ['pw', 'pw2']);
+    $('btn-lock').addEventListener('click', lockVault);
+    ['pw', 'pw2'].forEach(function (id) {
+      $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); lockVault(); } });
+      $(id).addEventListener('input', function () { if (messages['enc-error']) setMsg('enc-error', null); });
+    });
+
+    // Вкладки
+    qsa('#tabs button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (busy) return;
+        var dec = b.getAttribute('data-tab') === 'dec';
+        qsa('#tabs button').forEach(function (x) { x.classList.toggle('active', x === b); });
+        $('enc').hidden = dec; $('dec').hidden = !dec;
+        if (dec && !opened) $('dpw').focus();
+      });
+    });
+    var hin = $('hvx-input');
+    $('btn-hvx').addEventListener('click', function () { hin.click(); });
+    hin.addEventListener('change', function () { if (hin.files[0]) setHvx(hin.files[0]); hin.value = ''; });
+  }
+
+  function setHvx(file) {
+    if (busy) return;
+    hvxFile = file; setMsg('dec-error', null);
+    $('hvx-name').textContent = file.name + ' · ' + fmtSize(file.size);
+    if ((Native && file.size > DISK_THRESHOLD) || (window.showDirectoryPicker && file.size > 1024 * 1024 * 1024)) $('to-folder').checked = true;
+    if (opened) relock();
+    $('dpw').focus();
+  }
+
+  /* =====================================================================
+     РАСШИФРОВКА
+     ===================================================================== */
+  function renderOpened() {
+    if (!opened) return;
+    thumbUrls.forEach(URL.revokeObjectURL); thumbUrls = [];
+    var list = $('vault-list'), total = 0;
+    list.textContent = '';
+    opened.forEach(function (f) {
+      total += f.size;
+      var li = el('li', 'file'), thumb;
+      if (f.blob && isImage(f) && f.size < 30 * 1024 * 1024) {
+        thumb = el('div', 'thumb img');
+        var url = URL.createObjectURL(f.blob); thumbUrls.push(url);
+        var img = el('img'); img.src = url; img.alt = ''; thumb.appendChild(img);
+      } else thumb = fileIcon(f);
+      li.appendChild(thumb);
+      var info = el('div', 'file-info');
+      info.appendChild(el('div', 'file-name', f.name));
+      info.appendChild(el('div', 'file-size', fmtSize(f.size)));
+      li.appendChild(info);
+      var actions = el('div', 'file-actions');
+      if (!f.blob) { actions.appendChild(el('span', 'saved-mark', t('savedMark'))); li.appendChild(actions); list.appendChild(li); return; }
+      if (isImage(f) || isText(f)) {
+        var v = el('button', 'btn small secondary', t('view')); v.type = 'button';
+        v.addEventListener('click', function () { showViewer(f); });
+        actions.appendChild(v);
+        thumb.classList.add('clickable'); thumb.addEventListener('click', function () { showViewer(f); });
+      }
+      var d = el('button', 'btn small', t('download')); d.type = 'button';
+      d.addEventListener('click', function () { saveBlob(f.blob, f.name).catch(function (e) { setMsg('dec-error', 'errFolder', { msg: (e && e.message) || String(e) }); }); });
+      actions.appendChild(d);
+      li.appendChild(actions);
+      list.appendChild(li);
+    });
+    $('vault-summary').textContent = t('inVault', { n: opened.length, files: filesWord(opened.length), size: fmtSize(total) });
+  }
+
+  function unlock() {
+    if (busy) return;
+    var pw = $('dpw').value;
+    if (!isVault && !hvxFile) { setMsg('dec-error', 'errNoHvx'); return; }
+    if (pw === '') { setMsg('dec-error', 'errPw'); return; }
+    setMsg('dec-error', null); setMsg('dec-status', null);
+
+    function run(dir) {
+      var used = {};
+      function makeSink(f) {
+        if (!dir) return Promise.resolve(new BlobSink(f.type));
+        if (dir.native) return Promise.resolve(new NativeSink(nativeCheck(Native.createInFolder(dir.native, f.name, f.type || 'application/octet-stream'))));
+        var base = f.name.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '_').replace(/^\.+/, '') || 'file', nm = base, k = 2;
+        while (used[nm.toLowerCase()]) { nm = base.replace(/(\.[^.]*)?$/, function (ext) { return ' (' + k + ')' + (ext || ''); }); k++; }
+        used[nm.toLowerCase()] = 1;
+        return dir.getFileHandle(nm, { create: true }).then(function (h) { return h.createWritable(); }).then(function (w) { return new FileSink(w); });
+      }
+      var progress = new Progress('dec', 'pDec');
+      setBusy(true);
+      (isVault ? Promise.resolve(embedded) : fileSource(hvxFile))
+        .then(function (src) {
+          return decrypt(src, pw, makeSink, function () { progress.keyReady(); }, function (d, tt) { progress.bytes(d, tt); });
+        })
+        .then(function (files) {
+          var time = progress.stop(); setBusy(false);
+          opened = files;
+          $('dpw').value = '';
+          $('unlock-card').hidden = true; $('files-card').hidden = false;
+          if (dir) setMsg('dec-status', 'savedFolder', function () { return { time: fmtTime(time), dir: dir.name }; });
+          else setMsg('dec-status', 'opened', function () { return { time: fmtTime(time) }; });
+          renderOpened();
+        })
+        .catch(function (e) {
+          progress.stop(); setBusy(false);
+          var m = e && e.message;
+          if (m === 'password') setMsg('dec-error', 'wrongPw');
+          else if (m === 'format') setMsg('dec-error', 'errFormat');
+          else if (dir && e && e.name && e.name !== 'Error') setMsg('dec-error', 'errFolder', { msg: e.message || e.name });
+          else setMsg('dec-error', 'corrupt');
+          $('dpw').select();
+        });
+    }
+
+    if (Native && $('to-folder').checked) {
+      nativeAsync('pickFolder').then(function (h) {
+        var nm = ''; try { nm = Native.folderName(h); } catch (e) {}
+        run({ native: h, name: nm || '…' });
+      }, function (e) { if (!e || e.name !== 'AbortError') setMsg('dec-error', 'errFolder', { msg: (e && e.message) || String(e) }); });
+    } else if (window.showDirectoryPicker && $('to-folder').checked) {
+      window.showDirectoryPicker({ mode: 'readwrite' }).then(run, function (e) {
+        if (!e || e.name !== 'AbortError') setMsg('dec-error', 'errFolder', { msg: (e && e.message) || String(e) });
+      });
+    } else run(null);
+  }
+
+  function relock() {
+    opened = null;
+    thumbUrls.forEach(URL.revokeObjectURL); thumbUrls = [];
+    $('vault-list').textContent = '';
+    setMsg('dec-status', null);
+    $('files-card').hidden = true; $('unlock-card').hidden = false;
+    $('dpw').focus();
+  }
+
+  function initDecrypt() {
+    if (Native || window.showDirectoryPicker) $('to-folder-row').hidden = false;
+    bindShowPw('dshowpw', ['dpw']);
+    $('btn-unlock').addEventListener('click', unlock);
+    $('btn-relock').addEventListener('click', relock);
+    $('dpw').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); unlock(); } });
+    if (isVault) {
+      document.body.classList.add('vault-mode');
+      $('dec').hidden = false;
+      $('hvx-pick').hidden = true;
+      $('dec-head').setAttribute('data-i18n', 'vaultHead');
+      $('dec-hint').setAttribute('data-i18n', 'vaultHint');
+      document.addEventListener('drop', function (e) { e.preventDefault(); });
+      $('dpw').focus();
+    }
+  }
+
+  /* ---------- Инструкция ---------- */
+  $('btn-help').addEventListener('click', function () { openModal('modal-help'); $('modal-help').querySelector('.help-body').scrollTop = 0; });
+  qsa('.help-toc a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var target = document.getElementById(a.getAttribute('href').slice(1)), body = $('modal-help').querySelector('.help-body');
+      if (target) body.scrollTop = target.offsetTop - body.offsetTop - body.querySelector('.help:not([hidden]) .help-toc').offsetHeight - 4;
+    });
+  });
+
+  /* ---------- Проверка: не изменён ли файл посторонним сайтом ---------- */
+  function checkForeign() {
+    var bad = qsa('head > script, head > style, head > link, body > script, body > style, body > link, body > iframe').filter(function (n) {
+      return !n.hasAttribute('data-hv');
+    });
+    if (bad.length) $('foreign-warn').hidden = false;
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkForeign); else checkForeign();
+  window.addEventListener('load', checkForeign);
+
+  /* ---------- Кнопка «Назад» в Android-приложении ---------- */
+  window.__hvBack = function () {
+    var open = qsa('.modal').filter(function (m) { return !m.hidden; });
+    if (open.length) { closeModal(open[open.length - 1].id); return true; }
+    return busy; // во время шифрования не даём случайно закрыть приложение
+  };
+
+  /* ---------- Отпечаток кода ---------- */
+  function showFingerprint() {
+    var code = SELF_CODE;
+    if (!code) return;
+    sha256(new TextEncoder().encode(code)).then(function (buf) {
+      var hex = Array.prototype.map.call(new Uint8Array(buf).subarray(0, 8), function (b) { return (b < 16 ? '0' : '') + b.toString(16); }).join('').toUpperCase();
+      var fp = hex.match(/.{4}/g).join('-');
+      qsa('.fp').forEach(function (n) { n.textContent = fp; });
+      var meta = document.querySelector('meta[name="hv-fingerprint"]');
+      if (meta && meta.content && meta.content !== fp) $('code-warn').hidden = false;
+    }).catch(function () {});
+  }
+  function showJsNote() { $('js-note').hidden = false; }
+
+  /* ---------- Запуск ---------- */
+  var boot = $('boot-fail'); if (boot) boot.remove();
+  if (useJS) showJsNote();
+  showFingerprint();
+  initDecrypt();
+  if (!isVault) initEncrypt();
+  applyLang();
+  if (!window.crypto || !window.crypto.getRandomValues || !window.Blob || !window.TextEncoder || !window.Promise) {
+    setMsg(isVault ? 'dec-error' : 'enc-error', 'errNoCrypto');
+    qsa('#btn-lock, #btn-unlock').forEach(function (b) { b.disabled = true; });
+  }
+})();
+</script>
+</body>
+</html>
