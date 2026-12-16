@@ -35,9 +35,12 @@ Hypervault шифрует файлы и заметки и упаковывает
 | Android 7+ | `Hypervault.apk` |
 | iPhone, iPad, Mac | [finn013.github.io/Hypervault](https://finn013.github.io/Hypervault/) |
 
-### Важно
+### ⚠️ Важно! Внимание!
+- **Скачивайте Hypervault только отсюда** — из [релизов этого репозитория](https://github.com/Finn013/Hypervault/releases/latest) или с [finn013.github.io/Hypervault](https://finn013.github.io/Hypervault/). Подделка может выглядеть и работать как настоящая программа, но тайком передавать ваш пароль и файлы чужим.
+- **Отпечаток кода оригинала: `4102-6DF6-EC74-E321`** (версия 1.0). Он вычисляется заново при каждом запуске из кода программы и показан внизу страницы. Если он другой или появилось предупреждение о коде — не вводите пароль.
+- Отпечаток ловит случайные и неумелые правки, но умелая подделка может нарисовать правильное число. Поэтому главное правило — источник загрузки.
+- Отпечаток не участвует в шифровании: файлы откроет любая честная версия Hypervault.
 - Пароль не восстановить. Забыли пароль — данные потеряны.
-- Отпечаток кода виден внизу страницы. Если он отличается от оригинала, не вводите важные пароли.
 
 ---
 
@@ -60,9 +63,12 @@ Hypervault encrypts files and notes and packs them into one password-protected v
 | Android 7+ | `Hypervault.apk` |
 | iPhone, iPad, Mac | [finn013.github.io/Hypervault](https://finn013.github.io/Hypervault/) |
 
-### Important
+### ⚠️ Important! Warning!
+- **Download Hypervault only from here** — this repository's [releases](https://github.com/Finn013/Hypervault/releases/latest) or [finn013.github.io/Hypervault](https://finn013.github.io/Hypervault/). A fake copy can look and work like the real thing while secretly sending your password and files to someone else.
+- **Original code fingerprint: `4102-6DF6-EC74-E321`** (version 1.0). It is recomputed from the program's code on every launch and shown at the bottom of the page. If it differs or a code warning appears, don't enter your password.
+- The fingerprint catches accidental and clumsy changes, but a skilled fake can display the right number. So the main rule is where you download it from.
+- The fingerprint plays no part in encryption: any genuine version of Hypervault opens your files.
 - A lost password cannot be recovered.
-- The code fingerprint is shown at the bottom of the page. If it differs from the original, don’t enter important passwords.
 
 ---
 
