@@ -33,7 +33,11 @@ Hypervault шифрует файлы и заметки и упаковывает
 |---|---|
 | Любое устройство с браузером | `Hypervault.html` |
 | Android 7+ | `Hypervault.apk` |
+| Windows 10/11 | `Hypervault-Setup.exe` (установщик) или `Hypervault-Portable.exe` (без установки) |
+| Linux x64 | `Hypervault-Linux.tar.gz` (распакуйте и запустите `Hypervault-Linux/hypervault`) |
 | iPhone, iPad, Mac | [finn013.github.io/Hypervault](https://finn013.github.io/Hypervault/) |
+
+Windows-сборки не подписаны: если SmartScreen предупредит, нажмите «Подробнее» → «Выполнить в любом случае».
 
 ### ⚠️ Важно! Внимание!
 - **Скачивайте Hypervault только отсюда** — из [релизов этого репозитория](https://github.com/Finn013/Hypervault/releases/latest) или с [finn013.github.io/Hypervault](https://finn013.github.io/Hypervault/). Подделка может выглядеть и работать как настоящая программа, но тайком передавать ваш пароль и файлы чужим.
@@ -61,7 +65,11 @@ Hypervault encrypts files and notes and packs them into one password-protected v
 |---|---|
 | Any device with a browser | `Hypervault.html` |
 | Android 7+ | `Hypervault.apk` |
+| Windows 10/11 | `Hypervault-Setup.exe` (installer) or `Hypervault-Portable.exe` (no install) |
+| Linux x64 | `Hypervault-Linux.tar.gz` (unpack and run `Hypervault-Linux/hypervault`) |
 | iPhone, iPad, Mac | [finn013.github.io/Hypervault](https://finn013.github.io/Hypervault/) |
+
+Windows builds are unsigned: if SmartScreen warns, click “More info” → “Run anyway”.
 
 ### ⚠️ Important! Warning!
 - **Download Hypervault only from here** — this repository's [releases](https://github.com/Finn013/Hypervault/releases/latest) or [finn013.github.io/Hypervault](https://finn013.github.io/Hypervault/). A fake copy can look and work like the real thing while secretly sending your password and files to someone else.
